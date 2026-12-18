@@ -2,3 +2,8 @@
 _app_check.js
 site/
 *.png
+
+# Datos sensibles de clientes/equipo (no versionar en repo publico)
+seed.sql
+kb_clients.csv
+kb_team.csv
