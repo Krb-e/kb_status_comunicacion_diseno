@@ -1,0 +1,5 @@
+# Deploy automático: Netlify compila los templates en cada push.
+# Solo se publica /dist (los .html armados); los .sql/.csv/templates quedan fuera del sitio.
+[build]
+  command = "node build.js"
+  publish = "dist"

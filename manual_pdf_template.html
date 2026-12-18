@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Manual de uso | KB Status Social Media · Krab-e</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,{{FAVICON}}">
+<link rel="apple-touch-icon" href="data:image/png;base64,{{FAVICON}}">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&display=swap">
+<style>
+@font-face{font-family:'Bitroad';src:url('data:font/otf;base64,{{FONT}}') format('opentype');}
+:root{
+--ke-bg:#191919;--ke-card:#1f1f1f;--ke-header:#2a2a2a;--ke-text:#e6e6e6;
+--ke-muted:rgba(230,230,230,0.42);--ke-border:rgba(230,230,230,0.09);--ke-orange:#ff700a;
+--ke-ok:#9dffbf;--ke-warn:#ffd88a;--ke-bad:#ffb0a0;--ke-green:#4dcc80;--ke-blue:#4fa3ff;--ke-purple:#c084fc;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:A4;margin:0;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--ke-bg);}
+body{background:var(--ke-bg);color:var(--ke-text);font-family:'General Sans',sans-serif;font-size:12.5px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:9999;}
+.wrap{max-width:none;margin:0;padding:40px 48px;}
+.cover{display:flex;align-items:flex-start;gap:20px;padding-bottom:24px;margin-bottom:30px;border-bottom:2px solid rgba(255,112,10,.25);position:relative;}
+.cover::after{content:'';position:absolute;bottom:-2px;left:0;width:90px;height:2px;background:var(--ke-orange);}
+.cover img{width:64px;height:64px;object-fit:contain;flex-shrink:0;}
+.ke-eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ke-orange);margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+.ke-eyebrow::before{content:'';width:18px;height:2px;background:var(--ke-orange);border-radius:999px;}
+.ke-pg-title{font-family:'Bitroad',sans-serif;font-size:42px;line-height:1;color:var(--ke-text);margin-bottom:11px;}
+.ke-pg-title span{color:var(--ke-orange);}
+.ke-pg-sub{font-size:12px;color:var(--ke-muted);letter-spacing:.03em;line-height:1.7;}
+.ke-sec-head{display:flex;align-items:center;gap:11px;margin:30px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--ke-border);page-break-after:avoid;}
+.ke-sec-n{font-family:'Bitroad',sans-serif;font-size:13px;color:var(--ke-orange);background:rgba(255,112,10,.07);border:1px solid rgba(255,112,10,.22);width:29px;height:29px;display:flex;align-items:center;justify-content:center;border-radius:7px;flex-shrink:0;}
+.ke-sec-label{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ke-text);}
+.blk{background:var(--ke-card);border:1px solid var(--ke-border);border-radius:12px;overflow:hidden;margin-bottom:13px;page-break-inside:avoid;}
+.blk-top{height:2px;background:linear-gradient(90deg,var(--ke-orange),rgba(255,112,10,.06));}
+.blk-h{padding:11px 18px;border-bottom:1px solid var(--ke-border);background:var(--ke-header);display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.blk-h .tt{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--ke-text);}
+.blk-b{padding:14px 18px;}
+.blk-b p{font-size:12.5px;color:rgba(230,230,230,.82);margin-bottom:8px;}
+.blk-b p:last-child{margin-bottom:0;}
+.blk-b ul{list-style:none;margin:4px 0;}
+.blk-b li{font-size:12.5px;color:rgba(230,230,230,.8);padding-left:15px;position:relative;margin-bottom:6px;line-height:1.55;}
+.blk-b li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--ke-orange);}
+.blk-b ol.steps{list-style:none;counter-reset:s;margin:6px 0;}
+.blk-b ol.steps li{counter-increment:s;padding-left:30px;margin-bottom:9px;}
+.blk-b ol.steps li::before{content:counter(s);top:0;left:0;width:20px;height:20px;border-radius:6px;background:rgba(255,112,10,.09);border:1px solid rgba(255,112,10,.25);color:var(--ke-orange);font-family:'Bitroad',sans-serif;font-size:10px;display:flex;align-items:center;justify-content:center;}
+.blk-b strong{color:var(--ke-text);font-weight:600;}
+.mono{font-family:'Bitroad',sans-serif;color:var(--ke-orange);font-size:10.5px;background:rgba(255,112,10,.06);border:1px solid rgba(255,112,10,.16);border-radius:5px;padding:1px 6px;white-space:nowrap;}
+.chip{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px;border:1px solid;white-space:nowrap;}
+.c-accent{color:var(--ke-orange);background:rgba(255,112,10,.08);border-color:rgba(255,112,10,.28);}
+.c-ok{color:var(--ke-green);background:rgba(77,204,128,.08);border-color:rgba(77,204,128,.3);}
+.c-warn{color:var(--ke-warn);background:rgba(255,216,138,.08);border-color:rgba(255,216,138,.3);}
+.c-danger{color:var(--ke-bad);background:rgba(224,90,58,.1);border-color:rgba(224,90,58,.3);}
+.c-blue{color:var(--ke-blue);background:rgba(79,163,255,.08);border-color:rgba(79,163,255,.3);}
+.alert{background:var(--ke-card);border:1px solid rgba(255,216,138,.16);border-left:3px solid var(--ke-warn);border-radius:0 10px 10px 0;padding:13px 18px;margin-bottom:13px;page-break-inside:avoid;}
+.alert.ok{border-color:rgba(77,204,128,.16);border-left-color:var(--ke-green);}
+.alert.info{border-color:rgba(79,163,255,.16);border-left-color:var(--ke-blue);}
+.alert p{font-size:12px;color:rgba(230,230,230,.78);}
+.alert strong{color:var(--ke-text);}
+.ref-t{width:100%;border-collapse:collapse;}
+.ref-t td{padding:7px 10px;font-size:11px;border-bottom:1px solid rgba(255,255,255,.04);}
+.ref-t tr:last-child td{border-bottom:none;}
+.ref-t .sw{display:inline-block;width:22px;height:12px;border-radius:3px;vertical-align:middle;margin-right:8px;}
+.ftr{margin-top:26px;padding-top:18px;border-top:1px solid var(--ke-border);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--ke-muted);letter-spacing:.12em;text-transform:uppercase;}
+@media print{.ke-sec-head{page-break-after:avoid;}.blk,.alert{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="cover">
+    <img src="data:image/png;base64,{{LOGO}}" alt="Krab-e">
+    <div>
+      <div class="ke-eyebrow">Comunicación &amp; Diseño · Krab-e</div>
+      <div class="ke-pg-title">MANUAL DE USO<br><span>KB STATUS SOCIAL</span></div>
+      <div class="ke-pg-sub">Guía completa del sistema · en vivo · reemplaza al Google Sheet<br>kb-status-social.netlify.app · versión septiembre 2026</div>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">1</div><div class="ke-sec-label">Qué es y cómo entrar</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-b">
+    <p>KB Status es un sistema <strong>en vivo y multiusuario</strong> que reemplaza al Google Sheet. Todo —KPIs, objetivos, status comercial, accionables y warnings— vive acá, <strong>se guarda solo</strong> y se sincroniza al instante entre todos.</p>
+    <p><strong>Acceso:</strong> entrá a <span class="mono">kb-status-social.netlify.app</span> y logueate con tu cuenta de Google. Solo los mails autorizados entran; el resto ve "sin acceso". El indicador <span class="chip c-ok">● EN VIVO</span> arriba a la derecha confirma que estás sincronizado.</p>
+    <p><strong>Roles:</strong> <strong>Admin</strong> gestiona miembros y todo · <strong>Editor</strong> carga y edita datos (el equipo) · <strong>Lector</strong> solo ve.</p>
+  </div></div>
+
+  <!-- 2 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">2</div><div class="ke-sec-label">Barra superior: meses y configuración</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-b">
+    <p>Arriba de todo, a la izquierda, está el <strong>selector de mes</strong>. Elegís cualquier mes del histórico. En el Resumen y en Status/Accionables tenés además:</p>
+    <ul>
+      <li><strong>Semana a calcular</strong> (1–4): sobre qué semana del mes se prorratea el avance de los KPIs.</li>
+      <li><strong>Actualizado al</strong>: la fecha de corte del mes. Se puede editar (también en meses pasados).</li>
+      <li><strong>+ Nuevo mes</strong>: crea el mes siguiente <strong>copiando los clientes y sus objetivos</strong>, con los valores reales en blanco para arrancar a cargar.</li>
+      <li><strong>Cerrar mes</strong>: lo deja en solo lectura (queda con candado). Se puede <strong>Reabrir</strong> cuando haga falta.</li>
+    </ul>
+  </div></div>
+
+  <!-- 3 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">3</div><div class="ke-sec-label">Clientes: añadir, renombrar y eliminar</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Ficha / Carga</span><span class="tt">Gestión de cuentas</span></div><div class="blk-b">
+    <p>En la pestaña <strong>Ficha / Carga</strong>, arriba, junto al selector de cliente, tenés tres botones:</p>
+    <ol class="steps">
+      <li><strong>+ Añadir cliente</strong>: te pide el nombre de la cuenta y la crea en el mes actual. Queda seleccionada para empezar a cargar. (También está <span class="mono">+ Nuevo cliente</span> en la pestaña KPI'S.)</li>
+      <li><strong>Renombrar</strong>: cambia el nombre de la cuenta seleccionada; se actualiza al instante en todas las pantallas.</li>
+      <li><strong>Eliminar</strong>: quita la cuenta del mes (pide confirmación).</li>
+    </ol>
+    <p>Si el mes todavía no tiene clientes, la pantalla te invita directamente a <strong>+ Añadir cliente</strong>.</p>
+  </div></div>
+
+  <!-- 4 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">4</div><div class="ke-sec-label">Cargar los KPIs y setear objetivos</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Ficha / Carga</span><span class="tt">Dónde se carga todo de cada cuenta</span></div><div class="blk-b">
+    <p>La <strong>Ficha</strong> es el corazón de la carga. Elegís el cliente en el selector y completás, de arriba hacia abajo:</p>
+    <ol class="steps">
+      <li><strong>Semáforo comercial</strong> y <strong>Onboarding</strong>: el semáforo (OK / WA warning / RU retención urgente / FLAT) y si la cuenta está en onboarding.</li>
+      <li><strong>Publicaciones</strong> (Posteos IG, Posteos FB, Historias IG): en cada campo grande cargás el <strong>REAL</strong> con los botones <span class="mono">−</span> / <span class="mono">+</span> o escribiendo el número. Debajo, en <strong>"objetivo mensual"</strong>, ponés la meta del mes. El sistema calcula el avance solo (ver punto 5).</li>
+      <li><strong>Promoción &amp; comunidad</strong>: Inversión promo REAL $ (con su presupuesto objetivo), Seguidores nuevos (con su objetivo), <strong>Engagement rate %</strong> (escribís el porcentaje directo, base 0,90%) y Facturación referida.</li>
+      <li><strong>Status Comunicación</strong> y <strong>Status Diseño</strong>: escribís Situación actual, Acción de la semana e Impacto esperado. El botón <strong>Guardar status</strong> archiva ese status en el histórico con fecha.</li>
+      <li><strong>Datos generales</strong>: nombre de la cuenta, fecha de ingreso y mes del servicio.</li>
+    </ol>
+    <p><strong>Todo se guarda solo</strong> apenas cambiás un campo, y lo ven todos al instante. Los <strong>objetivos</strong> viven en el "objetivo mensual" de cada campo, y se copian solos al crear el mes siguiente.</p>
+  </div></div>
+  <div class="alert info"><p><strong>Cómo se calcula el avance:</strong> Avance = REAL ÷ (OBJETIVO ÷ 4 × semana a calcular). Es decir, se prorratea el objetivo mensual a la semana en curso.</p></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-b">
+    <table class="ref-t">
+      <tr><td><span class="sw" style="background:#4285F4;"></span>Azul</td><td>≥ 130 %</td><td><span class="sw" style="background:#34A853;"></span>Verde</td><td>100–130 %</td></tr>
+      <tr><td><span class="sw" style="background:#93C47D;"></span>Verde claro</td><td>70–100 %</td><td><span class="sw" style="background:#FBBC04;"></span>Amarillo</td><td>40–70 %</td></tr>
+      <tr><td><span class="sw" style="background:#EA4335;"></span>Rojo</td><td>&lt; 40 %</td><td><span class="sw" style="background:#5a5a5a;"></span>Gris</td><td>sin dato</td></tr>
+    </table>
+    <p style="margin-top:10px;"><strong>Engagement (ER):</strong> verde ≥ 0,9 % · amarillo 0,6–0,9 · naranja 0,4–0,6 · rojo &lt; 0,4.</p>
+  </div></div>
+
+  <!-- 5 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">5</div><div class="ke-sec-label">KPI'S: vista general del área</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">KPI'S</span><span class="tt">Tabla de avance de todas las cuentas</span></div><div class="blk-b">
+    <ul>
+      <li>Arriba, una <strong>tira resumen</strong> del área (cuentas activas, avance de contenido, IG en objetivo, en riesgo).</li>
+      <li>La <strong>tabla</strong> muestra por cuenta: seguidores, posteos IG/FB, historias, presupuesto de promo, engagement y la acción de la semana, con su semáforo.</li>
+      <li><strong>Clic en una fila</strong> abre la Ficha de esa cuenta para cargar/editar.</li>
+      <li>Botones: <span class="mono">+ Nuevo cliente</span>, <span class="mono">Descargar PNG</span> (la tabla como imagen) y <span class="mono">Reporte HTML</span>.</li>
+    </ul>
+  </div></div>
+
+  <!-- 6 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">6</div><div class="ke-sec-label">Resumen: estado del área de un vistazo</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Resumen</span><span class="tt">La pantalla de inicio</span></div><div class="blk-b">
+    <ul>
+      <li><strong>Cumplimiento de KPIs</strong>: promedio prorrateado por familia (Posteos IG, FB, Historias, Promoción $, Seguidores) con su status y una mini-escala de color.</li>
+      <li><strong>Salud del área</strong>: semáforo comercial (RU/WA), cumplimiento de ER y cartera.</li>
+      <li><strong>Matriz de status</strong> por cliente y KPI, con las referencias de colores.</li>
+      <li>Botones: <span class="mono">Descargar PNG</span> (el resumen completo como imagen), <span class="mono">Histórico completo</span> (baja un HTML con todos los meses), <span class="mono">Cerrar mes</span> y <span class="mono">+ Nuevo mes</span>.</li>
+    </ul>
+  </div></div>
+
+  <!-- 7 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">7</div><div class="ke-sec-label">Status / Accionables: revisión rápida</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Status / Accionables</span><span class="tt">Consolidado editable de todas las cuentas</span></div><div class="blk-b">
+    <p>Vista consolidada con <strong>Situación actual, Acción de la semana e Impacto esperado</strong> de <strong>Comunicación y Diseño juntos</strong>, para todas las cuentas.</p>
+    <ul>
+      <li>Cada cuenta es una <strong>tarjeta desplegable</strong> con el color de su semáforo. Colapsada muestra un preview; tocás para abrir. Arriba: <strong>Expandir / Colapsar todo</strong>.</li>
+      <li><strong>Editar</strong> convierte los campos en editables → <strong>Listo</strong> vuelve a lectura. Se sincroniza con la Ficha en ambos sentidos.</li>
+      <li><strong>Guardar en histórico</strong> archiva el status actual (ambas áreas) con la fecha de hoy.</li>
+      <li>El <strong>Histórico de accionables</strong> muestra todas las entradas guardadas (Comunicación + Diseño), con su etiqueta de área y <strong>fecha editable</strong>; se puede editar y borrar. Sirve para corregir históricos anteriores, sobre todo fechas.</li>
+    </ul>
+  </div></div>
+
+  <!-- 8 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">8</div><div class="ke-sec-label">Warnings Cuentas: status comercial desde el mail</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Warnings Cuentas</span><span class="tt">Sincronización desde Gmail</span></div><div class="blk-b">
+    <ul>
+      <li><span class="mono">Sincronizar Gmail</span> lee el <strong>último</strong> mail de "Status Cuentas · Accionables por área" y trae <strong>solo</strong> los warnings y retenciones del área Social Media o que involucren a Erick. Si una cuenta no está en el mail más reciente, no aparece (aunque haya tenido warning antes).</li>
+      <li><strong>Cualquier integrante del equipo puede sincronizar</strong>: lee el mismo mail desde su propia bandeja. La primera vez, Google pide permiso de solo lectura (un clic).</li>
+      <li><strong>Estado del área según contexto</strong>: evalúa cada warning (interno = calidad de servicio o recurso · externo = ajeno a la agencia) para dar el veredicto global.</li>
+      <li><strong>Tarjetas</strong> por cuenta con su nivel (<span class="chip c-danger">● RU</span> <span class="chip c-warn">● WA</span>), título y contexto; clic para ver el detalle completo.</li>
+      <li><strong>Sumar update manual</strong>: agregás contexto sobre el último mail sin esperar al próximo.</li>
+    </ul>
+  </div></div>
+
+  <!-- 9 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">9</div><div class="ke-sec-label">Equipo &amp; Recursos</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Equipo &amp; Recursos</span><span class="tt">Semáforo del equipo</span></div><div class="blk-b">
+    <p><strong>Semáforo Personal / Laboral (1–5)</strong> del equipo. En cada tarjeta de integrante cargás dos puntajes del 1 al 5 (1 = crítico, 5 = óptimo), tanto en Personal como en Laboral.</p>
+    <ul>
+      <li>El <strong>semáforo general</strong> se calcula por distribución, no por promedio: pasa a <span class="chip c-warn">Amarillo</span> cuando ≥ 75 % de los puntajes están en 3 o menos, y a <span class="chip c-danger">Rojo</span> cuando ≥ 50 % están en 2 o menos.</li>
+      <li><strong>+ Integrante</strong> agrega una persona al equipo del mes.</li>
+    </ul>
+  </div></div>
+  <div class="alert"><p><strong>En actualización:</strong> la sección de <strong>carga por recurso</strong> (cuentas asignadas por tier) y los <strong>ratios de eficiencia del área</strong> —junto con el link público de carga— están <strong>temporalmente deshabilitados</strong> mientras se ajusta la sincronización con la planilla de recursos. Se reactivan una vez validados.</p></div>
+
+  <!-- 10 -->
+  <div class="ke-sec-head"><div class="ke-sec-n">10</div><div class="ke-sec-label">Miembros y publicación de cambios</div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Miembros</span><span class="tt">Solo admin</span></div><div class="blk-b">
+    <p>En <strong>Miembros</strong> el admin da de alta o baja accesos y define el rol de cada uno (admin / editor / lector). Cualquiera que no esté en la lista ve "sin acceso" aunque tenga cuenta de Google.</p>
+  </div></div>
+  <div class="blk"><div class="blk-top"></div><div class="blk-h"><span class="chip c-accent">Deploy</span><span class="tt">Publicar una versión nueva · admin</span></div><div class="blk-b">
+    <p>La app es un archivo estático en <strong>Netlify</strong>. Cuando hay una versión nueva se publica arrastrando el <span class="mono">kb-deploy.zip</span> a la zona de <strong>Deploys</strong> del proyecto <em>kb-status-social</em> en app.netlify.com. Después conviene un <strong>Ctrl / Cmd + Shift + R</strong> para ver los cambios sin caché.</p>
+  </div></div>
+
+  <div class="ftr">
+    <img src="data:image/png;base64,{{LOGO}}" style="width:26px;height:26px;object-fit:contain;">
+    <div>Manual de uso · KB Status Social Media · Comunicación &amp; Diseño · Krab-e</div>
+    <img src="data:image/png;base64,{{CRAB}}" style="width:30px;height:30px;object-fit:contain;opacity:.25;">
+  </div>
+
+</div>
+</body>
+</html>

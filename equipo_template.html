@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carga operativa del equipo | Krab-e</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,{{FAVICON}}">
+<link rel="apple-touch-icon" href="data:image/png;base64,{{FAVICON}}">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+:root{ color-scheme:dark;
+  --ke-bg:#191919;--ke-card:#1f1f1f;--ke-header:#2a2a2a;--ke-text:#e6e6e6;
+  --ke-muted:rgba(230,230,230,0.42);--ke-faint:rgba(230,230,230,0.26);--ke-border:rgba(230,230,230,0.08);--ke-orange:#ff700a;
+  --st-ok:#5bbd86;--st-warn:#d9a94e;--st-bad:#d9664f;
+  --st-ok-t:rgba(91,189,134,.12);--st-warn-t:rgba(217,169,78,.12);--st-bad-t:rgba(217,102,79,.14);
+}
+@font-face { font-family:'Bitroad'; src:url('data:font/otf;base64,{{FONT}}') format('opentype'); }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--ke-bg);color:var(--ke-text);font-family:'General Sans','Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:13px;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(55% 45% at 12% -5%, rgba(255,112,10,.10), transparent 60%),radial-gradient(45% 40% at 105% 12%, rgba(192,132,252,.06), transparent 60%),radial-gradient(60% 50% at 50% 115%, rgba(79,163,255,.05), transparent 60%);}
+.num{font-variant-numeric:tabular-nums;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+@keyframes barGrow{from{width:0;}}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px;animation:fadeUp .4s cubic-bezier(.2,.7,.3,1);}
+.topbar{display:flex;align-items:center;gap:13px;padding-bottom:18px;border-bottom:1px solid var(--ke-border);margin-bottom:24px;}
+.topbar img{width:40px;height:40px;object-fit:contain;}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ke-orange);}
+.title{font-family:'Bitroad',sans-serif;font-size:clamp(22px,3.2vw,36px);line-height:1.04;margin-top:4px;}
+.sub{color:var(--ke-muted);font-size:12px;margin-top:6px;}
+.pub-badge{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ke-muted);border:1px solid var(--ke-border);border-radius:999px;padding:6px 12px;white-space:nowrap;}
+.block{margin-bottom:22px;}
+.block-h{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ke-text);margin:0 0 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.block-h .note{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ke-muted);}
+.card{background:rgba(29,29,29,.6);background-image:linear-gradient(158deg,rgba(255,255,255,.04),rgba(255,255,255,0) 55%);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--ke-border);border-radius:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.24);}
+/* objetivos de agencia + ratios */
+.grid{display:grid;gap:14px;}
+.g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:repeat(3,1fr);}
+.mg{padding:16px 18px;}
+.mg-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.mg-serv{font-weight:600;font-size:13px;}
+.mg-nums{display:inline-flex;align-items:baseline;gap:7px;}
+.mg-real{font-family:'Bitroad',sans-serif;font-size:26px;}
+.mg-sep{color:var(--ke-muted);} .mg-obj{color:var(--ke-muted);font-size:13px;}
+.mg-av{font-size:13px;font-weight:700;margin-left:4px;}
+.mg-bar{height:7px;border-radius:6px;background:rgba(230,230,230,.09);overflow:hidden;margin:11px 0 9px;}
+.mg-bar>div{height:100%;border-radius:6px;animation:barGrow .8s cubic-bezier(.2,.7,.3,1);}
+.mg-foot{font-size:11px;color:var(--ke-muted);}
+.rt-h{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted);font-weight:700;margin-bottom:8px;}
+.rt-n{display:flex;align-items:baseline;gap:7px;} .rt-r{font-family:'Bitroad',sans-serif;font-size:28px;} .rt-o{color:var(--ke-muted);font-size:13px;}
+.rt-p{font-size:12px;font-weight:700;margin-top:7px;} .rt-mem{font-size:11px;color:var(--ke-muted);margin-top:4px;}
+/* carga por recurso */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;}
+.rc{padding:15px 17px;}
+.rc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.rc-nm{font-size:15px;font-weight:700;}
+.rc-area{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted);border:1px solid var(--ke-border);border-radius:999px;padding:3px 9px;}
+.rc-chip{font-family:'General Sans',sans-serif;font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px;}
+.cap-bar{position:relative;height:24px;background:rgba(0,0,0,.22);border-radius:8px;overflow:hidden;margin:9px 0 10px;}
+.cap-bar>.fill{height:100%;border-radius:8px;animation:barGrow .8s cubic-bezier(.2,.7,.3,1);}
+.cap-bar>.lbl{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:700;color:var(--ke-text);letter-spacing:.02em;}
+.rc-break{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;}
+.rc-bk{font-size:10px;font-weight:600;color:var(--ke-muted);border:1px solid var(--ke-border);border-radius:7px;padding:2px 8px;}
+.rc-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted);margin:2px 0 7px;}
+.rc-clis{display:flex;flex-direction:column;gap:4px;}
+.rc-cli{display:flex;align-items:center;gap:8px;font-size:12px;padding:5px 9px;background:rgba(255,255,255,.02);border:1px solid var(--ke-border);border-radius:8px;}
+.rc-cli .cn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rc-cli .tp{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ke-muted);}
+.rc-cli .tr{font-family:'General Sans',sans-serif;font-weight:700;font-size:11px;color:#111;border-radius:999px;padding:1px 8px;}
+.rc-empty{font-size:11px;color:var(--ke-muted);font-style:italic;}
+.pp-list{display:flex;flex-direction:column;}
+.pp-row{display:grid;grid-template-columns:14px 1fr auto auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12.5px;}
+.pp-row:last-child{border-bottom:none;}
+.pp-dot{width:8px;height:8px;border-radius:50%;}
+.pp-area{color:var(--ke-muted);font-size:11px;} .pp-cap{color:var(--ke-muted);} .pp-pct{font-weight:700;}
+.foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--ke-border);color:var(--ke-muted);font-size:11px;line-height:1.6;}
+.state{text-align:center;padding:80px 20px;color:var(--ke-muted);}
+.state .big{font-family:'Bitroad',sans-serif;font-size:22px;color:var(--ke-text);margin-bottom:8px;}
+@media(max-width:760px){.g2,.g3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <img src="data:image/png;base64,{{LOGO}}" alt="Krab-e">
+    <div>
+      <div class="eyebrow">Krab-e · Comunicación &amp; Diseño</div>
+      <div class="title" id="t-title">CARGA OPERATIVA</div>
+      <div class="sub" id="t-sub">Cargando…</div>
+    </div>
+    <span class="pub-badge">Vista pública · solo lectura</span>
+  </div>
+  <div id="content"><div class="state"><div class="big">Cargando carga del equipo…</div><div>Un segundo.</div></div></div>
+  <div class="foot">
+    Vista operativa del equipo: objetivos de agencia, ratios de eficiencia y carga por recurso. No incluye información personal.<br>
+    Se actualiza en vivo cada vez que se abre · generado desde el sistema interno KB Status · Krab-e.
+  </div>
+</div>
+<script>
+const SUPABASE_URL='https://kcimrkqafrwoftoatwgl.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_HHvGf6K-q15ggvZMia3O5Q_LCqAoznn';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nfmt=n=>n==null?'—':(Math.round(Number(n)*100)/100).toString().replace('.',',');
+const colFor=p=>p==null?'var(--ke-faint)':(p>=0.85?'var(--st-ok)':(p>=0.7?'var(--st-warn)':'var(--st-bad)'));
+const TLB={full:'Full',paid:'Paid Media',mailing:'Mailing',tienda:'Tienda'};
+function resCli(r){try{return Array.isArray(r.clientes)?r.clientes:(r.clientes?JSON.parse(r.clientes):[]);}catch(e){return[];}}
+function resCap(r){return resCli(r).reduce((a,c)=>a+(Number(c.tier)||0),0);}
+function tierBg(t){t=Number(t)||0;return t>=3?'#d9664f':(t>=2?'#ff700a':(t>=1?'#4fa3ff':'#7fb892'));}
+
+async function load(){
+  let d;
+  try{ const r=await sb.rpc('kb_carga_publica'); if(r.error)throw r.error; d=r.data; }
+  catch(e){ fail(); return; }
+  if(!d||!d.month){ fail(); return; }
+  render(d);
+}
+function fail(){
+  document.getElementById('t-sub').textContent='—';
+  document.getElementById('content').innerHTML='<div class="state"><div class="big">No se pudo cargar</div><div>La vista pública no está disponible en este momento.</div></div>';
+}
+function render(d){
+  const month=d.month||{};
+  const resources=(Array.isArray(d.resources)?d.resources:[]).map(r=>({...r,_cap:resCap(r)}));
+  const stampSrc=d.generated_at?new Date(d.generated_at):new Date();
+  document.getElementById('t-title').textContent='CARGA OPERATIVA · '+String(month.nombre||'').toUpperCase();
+  document.getElementById('t-sub').textContent='Vista en vivo · consultado el '+stampSrc.toLocaleString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' hs';
+
+  const comR=resources.filter(r=>r.area==='com'), disR=resources.filter(r=>r.area!=='com');
+  const sum=l=>l.reduce((a,r)=>a+r._cap,0);
+  const nInteg=l=>l.filter(r=>r.es_integrante!==false).length;
+
+  // objetivos de agencia
+  const metaLine=(label,real,meta)=>{
+    const m=(meta!=null&&meta!=='')?Number(meta):null; const p=m?real/m:null; const col=colFor(p);
+    return `<div class="card mg">
+      <div class="mg-top"><span class="mg-serv">${label}</span>
+        <span class="mg-nums"><span class="mg-real" style="color:${col}">${nfmt(real)}</span><span class="mg-sep">/</span><span class="mg-obj">${m==null?'—':nfmt(m)}</span><span class="mg-av" style="color:${col}">${p==null?'':(p*100).toFixed(0)+'%'}</span></span>
+      </div>
+      <div class="mg-bar"><div style="width:${p==null?0:Math.min(100,p*100)}%;background:${col}"></div></div>
+      <div class="mg-foot">Objetivo de agencia del mes</div>
+    </div>`;
+  };
+  const objBlock=`<div class="block"><div class="block-h">Objetivos de agencia · ${esc(month.nombre||'')}<span class="note">real contabilizado / objetivo</span></div>
+    <div class="grid g2">${metaLine('Social Media',sum(comR),month.meta_social)}${metaLine('Diseño + Site Builder',sum(disR),month.meta_dis)}</div></div>`;
+
+  // ratios — carga del área ÷ recursos ponderados (peso = objetivo/9; una full=1, obj 4=0,4)
+  const STD=9; const r1=n=>Math.round((Number(n)||0)*10)/10;
+  const wSum=l=>l.filter(r=>r.es_integrante!==false).reduce((a,r)=>a+((Number(r.cuentas_obj)||0)/STD),0);
+  const ratioCard=(label,list)=>{
+    const s=sum(list), w=wSum(list), real=w?s/w:null; const p=(real==null)?null:real/STD; const col=colFor(p);
+    return `<div class="card mg"><div class="rt-h">Ratio eficiencia · ${label}</div>
+      <div class="rt-n"><span class="rt-r" style="color:${col}">${real==null?'—':nfmt(r1(real))}</span><span class="rt-o">/ ${STD} objetivo</span></div>
+      <div class="mg-bar"><div style="width:${p==null?0:Math.min(100,p*100)}%;background:${col}"></div></div>
+      <div class="rt-p" style="color:${col}">${p==null?'—':(p*100).toFixed(1).replace('.',',')+'% de cumplimiento'}</div>
+      <div class="rt-mem">${nfmt(s)} de carga ÷ ${nfmt(r1(w))} recurso${w!==1?'s':''} equiv.</div></div>`;
+  };
+  const totS=sum(resources), totW=wSum(resources), gReal=totW?totS/totW:null, gP=(gReal==null)?null:gReal/STD, gCol=colFor(gP);
+  const globalCard=`<div class="card mg"><div class="rt-h">Ratio global · área</div>
+    <div class="rt-n"><span class="rt-r" style="color:${gCol}">${gReal==null?'—':nfmt(r1(gReal))}</span><span class="rt-o">/ ${STD} objetivo</span></div>
+    <div class="mg-bar"><div style="width:${gP==null?0:Math.min(100,gP*100)}%;background:${gCol}"></div></div>
+    <div class="rt-p" style="color:${gCol}">${gP==null?'—':(gP*100).toFixed(1).replace('.',',')+'% de cumplimiento'}</div>
+    <div class="rt-mem">${nfmt(totS)} de carga ÷ ${nfmt(r1(totW))} recursos equiv.</div></div>`;
+  const ratioBlock=`<div class="block"><div class="block-h">Ratios de eficiencia · área y global<span class="note">carga ÷ recursos ponderados (peso = objetivo/9) · ref. 9</span></div>
+    <div class="grid g3">${ratioCard('Comunicación',comR)}${ratioCard('Diseño',disR)}${globalCard}</div></div>`;
+
+  // carga por recurso
+  const cards=resources.map(r=>{
+    const cli=resCli(r); const cap=r._cap; const obj=Number(r.cuentas_obj)||0; const ratio=obj?cap/obj:null; const col=colFor(ratio);
+    const byTipo={}; cli.forEach(c=>{const tp=c.tipo||'full';byTipo[tp]=(byTipo[tp]||0)+(Number(c.tier)||0);});
+    const brk=['full','paid','mailing','tienda'].filter(k=>byTipo[k]).map(k=>`<span class="rc-bk">${TLB[k]} ${nfmt(byTipo[k])}</span>`).join('');
+    const rows=cli.length?cli.map(c=>`<div class="rc-cli"><span class="cn">${esc(c.cuenta||'—')}</span><span class="tp">${TLB[c.tipo||'full']}</span><span class="tr" style="background:${tierBg(c.tier)}">${nfmt(c.tier)}</span></div>`).join(''):'<div class="rc-empty">Sin cuentas asignadas.</div>';
+    return `<div class="card rc">
+      <div class="rc-head"><span class="rc-nm">${esc(r.nombre)}</span><span class="rc-chip" style="color:${col};background:${col==='var(--ke-faint)'?'transparent':'rgba(255,255,255,.04)'}">${ratio==null?'—':(ratio*100).toFixed(0)+'%'}</span></div>
+      <div class="rc-area">${r.area==='com'?'Comunicación':'Diseño'}${r.es_integrante===false?' · aparte':''}</div>
+      <div class="cap-bar"><div class="fill" style="width:${ratio==null?0:Math.min(100,ratio*100)}%;background:${col}"></div><div class="lbl">capacidad ${nfmt(cap)} / ${r.cuentas_obj??'—'}</div></div>
+      ${brk?`<div class="rc-break">${brk}</div>`:''}
+      <div class="rc-lbl">Cuentas${cli.length?' · '+cli.length:''}</div>
+      <div class="rc-clis">${rows}</div>
+    </div>`;
+  }).join('');
+  const cargaBlock=`<div class="block"><div class="block-h">Carga por recurso · capacidad operativa<span class="note">suma de tiers por cuenta</span></div>
+    ${resources.length?`<div class="res-grid">${cards}</div>`:'<div class="state"><div class="big">Sin recursos cargados</div><div>Todavía no hay carga operativa para este mes.</div></div>'}</div>`;
+
+  // ratios por persona
+  const perReal=r=>{const o=Number(r.cuentas_obj)||0;return o?r._cap/o:null;};
+  const pers=resources.map(r=>{const p=perReal(r);const col=colFor(p);return `<div class="pp-row"><span class="pp-dot" style="background:${col}"></span><span>${esc(r.nombre)}</span><span class="pp-cap">${nfmt(r._cap)} / ${r.cuentas_obj??'—'}</span><span class="pp-pct" style="color:${col}">${p==null?'—':(p*100).toFixed(0)+'%'}</span></div>`;}).join('');
+  const persBlock=resources.length?`<div class="block"><div class="block-h">Ratios por persona</div><div class="card pp-list">${pers}</div></div>`:'';
+
+  document.getElementById('content').innerHTML=objBlock+ratioBlock+cargaBlock+persBlock;
+}
+load();
+</script>
+</body>
+</html>
