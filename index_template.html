@@ -3454,7 +3454,7 @@ function toggleRail(){document.body.classList.toggle('rail-collapsed');try{local
 try{if(localStorage.getItem('ke_rail')==='1')document.body.classList.add('rail-collapsed')}catch(e){}
 
 function goTo(id,el){
-  document.body.classList.toggle('ke-fullbleed', id==='gantt');
+  document.body.classList.remove('ke-fullbleed');
   document.querySelectorAll('.ke-page').forEach(s=>s.classList.remove('active'));
   const pg=document.getElementById(id); if(pg)pg.classList.add('active');
   currentView=id;
@@ -3486,12 +3486,41 @@ function fitGanttIframe(){
   if(over>1){ hpx=Math.max(420,hpx-over-1); f.style.height=hpx+'px'; }
 }
 window.addEventListener('resize',()=>{ if(document.getElementById('gantt-frame'))fitGanttIframe(); });
-function renderGantt(){
+async function renderGantt(){
   const host=document.getElementById('gantt-body'); if(!host)return;
-  if(host.dataset.loaded==='1'){ fitGanttIframe(); return; } // ya embebido, no recargar el iframe
-  host.dataset.loaded='1';
-  host.innerHTML=`<a class="gantt-open" href="${GANTT_URL}" target="_blank" rel="noopener" title="Abrir el Gantt en una pestaña"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6M10 14L21 3"/></svg></a><iframe id="gantt-frame" src="${GANTT_URL}" title="Gantt mensual" style="width:100%;height:80vh;" allow="clipboard-write"></iframe>`;
-  requestAnimationFrame(fitGanttIframe); setTimeout(fitGanttIframe,120); setTimeout(fitGanttIframe,400);
+  if(ganttChecks===null){
+    host.innerHTML='<div style="padding:48px;text-align:center;color:var(--ke-muted);">Cargando checks…</div>';
+    const e=await loadGantt();
+    if(e){ host.innerHTML='<div style="padding:48px;text-align:center;color:var(--ke-muted);">No se pudieron cargar los checks.</div>'; return; }
+  }
+  const rows=ganttChecks||[];
+  const ed=canEdit();
+  let html=`<div class="ke-pg-header"><div><div class="ke-eyebrow">Seguimiento del equipo · checks semanales</div><div class="ke-pg-title">GANTT<br><span>MENSUAL</span></div><div class="ke-pg-sub">Entregables semanales por área y analista.${ed?' Tocá un check para marcarlo.':' (solo lectura)'}</div></div></div>`;
+  const areas=[...new Set(rows.map(r=>r.area_name))].sort((a,b)=>((GANTT_AREA_ORDER[a]??99)-(GANTT_AREA_ORDER[b]??99))||String(a).localeCompare(String(b)));
+  if(!areas.length){
+    html+='<div class="ke-block"><div class="ke-block-top"></div><div style="padding:34px;text-align:center;color:var(--ke-muted);">No hay checks cargados todavía.</div></div>';
+    host.innerHTML=html; return;
+  }
+  for(const area of areas){
+    const ar=rows.filter(r=>r.area_name===area);
+    const done=ar.filter(r=>r.done).length, tot=ar.length, pct=tot?Math.round(done/tot*100):0;
+    const col=pct>=100?'var(--st-ok)':pct>=50?'var(--st-warn)':'var(--st-bad)';
+    html+=`<div class="ke-block"><div class="ke-block-top"></div>`;
+    html+=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px 2px;"><div style="font-family:'General Sans',sans-serif;font-weight:700;font-size:15px;">${esc(area)}</div><span class="gn-prog"><span class="gn-prog-txt" style="color:${col}">${done}/${tot}</span><span class="gn-bar"><span style="width:${pct}%;background:${col}"></span></span></span></div>`;
+    html+=`<div style="padding:2px 18px 12px;">`;
+    const analysts=[...new Set(ar.map(r=>r.analyst))].sort((a,b)=>String(a).localeCompare(String(b)));
+    for(const an of analysts){
+      const items=ar.filter(r=>r.analyst===an).sort((a,b)=>String(a.task).localeCompare(String(b.task),'es',{numeric:true}));
+      html+=`<div class="gn-an"><div class="gn-an-nm">${esc(an)}</div><div class="gn-checks">`;
+      for(const c of items){
+        const tip=c.done&&c.updated_by?('Último: '+c.updated_by):'';
+        html+=`<button class="gn-chk ${c.done?'on':''}" ${ed?`onclick="ganttToggle(${c._i})"`:'disabled'} title="${esc(tip)}"><span class="gn-box">${c.done?'✓':''}</span>${esc(c.task)}</button>`;
+      }
+      html+=`</div></div>`;
+    }
+    html+=`</div></div>`;
+  }
+  host.innerHTML=html;
 }
 async function ganttToggle(i){
   if(!canEdit()){toast('Sin permisos de edición');return;}
