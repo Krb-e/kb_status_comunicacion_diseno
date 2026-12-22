@@ -385,6 +385,126 @@ textarea.autogrow{overflow:hidden;resize:none;transition:height .1s;}
 .gn-chk.on{background:rgba(91,189,134,.1);border-color:rgba(91,189,134,.4);}
 .gn-chk.on .gn-box{background:var(--st-ok);border-color:var(--st-ok);}
 .gn-chk[disabled]{cursor:default;opacity:.75;}
+/* ---- gantt timeline nativo ---- */
+.gt-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 16px;}
+.gt-seg{display:inline-flex;background:rgba(0,0,0,.2);border:1px solid var(--ke-border);border-radius:11px;padding:4px;}
+.gt-seg button{padding:7px 14px;border:none;background:none;color:var(--ke-muted);font-size:12px;font-weight:600;border-radius:8px;cursor:pointer;font-family:inherit;}
+.gt-seg button.on{background:rgba(255,255,255,.10);color:var(--ke-text);}
+.gt-btn{border:1px solid var(--ke-border);background:rgba(255,255,255,.03);color:var(--ke-text);border-radius:10px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+.gt-btn:hover{border-color:rgba(255,255,255,.2);}
+.gt-day{margin-left:auto;display:flex;align-items:center;gap:10px;border:1px solid var(--ke-border);background:rgba(255,255,255,.03);border-radius:12px;padding:8px 14px;}
+.gt-day b{font-family:'General Sans',sans-serif;font-weight:800;font-size:24px;color:var(--ke-orange);line-height:1;min-width:26px;text-align:center;}
+.gt-step{width:26px;height:26px;border-radius:7px;border:1px solid var(--ke-border);background:rgba(255,255,255,.03);color:var(--ke-text);font-size:15px;line-height:1;cursor:pointer;font-family:inherit;}
+.gt-step:hover{border-color:rgba(255,255,255,.22);}
+.gt-step[disabled]{opacity:.35;cursor:default;}
+.gt-hoybtn{font-size:10px;font-weight:800;letter-spacing:.1em;border:1px solid var(--ke-border);background:rgba(255,255,255,.04);color:var(--ke-muted);border-radius:6px;padding:4px 8px;cursor:pointer;font-family:inherit;}
+.gt-hoybtn.on{background:var(--ke-orange);color:#1a1205;border-color:var(--ke-orange);}
+.gt-wrap{overflow-x:auto;padding:6px;}
+.gt-grid{min-width:860px;}
+.gt-row{display:grid;grid-template-columns:230px 1fr;align-items:stretch;}
+.gt-head{border-bottom:1px solid var(--ke-border);}
+.gt-head .gt-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ke-muted);display:flex;align-items:flex-end;padding:0 0 8px 4px;font-weight:700;}
+.gt-days{position:relative;display:grid;grid-template-columns:repeat(30,1fr);}
+.gt-days .gtd{font-size:9.5px;color:var(--ke-faint);text-align:center;padding-bottom:8px;border-left:1px solid rgba(255,255,255,.03);}
+.gt-days .gtd.gttoday{color:var(--ke-orange);font-weight:800;}
+.gt-area-h{grid-column:1 / -1;display:flex;align-items:center;gap:8px;padding:11px 4px 9px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ke-border);background:rgba(255,255,255,.015);}
+.gt-area-h .gtdot{width:8px;height:8px;border-radius:50%;}
+.gt-task{border-bottom:1px solid rgba(255,255,255,.04);}
+.gt-task .gt-lc{padding:12px 12px 12px 4px;display:flex;flex-direction:column;justify-content:center;}
+.gt-task .gttl{font-size:12.5px;font-weight:600;}
+.gt-task .gttr{font-size:10.5px;color:var(--ke-muted);margin-top:2px;}
+.gt-chks{display:flex;gap:12px;margin-top:9px;flex-wrap:wrap;}
+.gt-resps{display:flex;gap:10px;margin-top:9px;flex-wrap:wrap;}
+.gt-resp{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ke-muted);}
+.gt-resp .gtdot{width:7px;height:7px;border-radius:50%;}
+.gt-ck{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ke-muted);cursor:pointer;background:none;border:none;font-family:inherit;padding:0;}
+.gt-ck .gtbx{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--ke-border);display:flex;align-items:center;justify-content:center;font-size:10px;color:#1a1205;}
+.gt-ck.on .gtbx{background:var(--ke-orange);border-color:var(--ke-orange);}
+.gt-ck.on{color:var(--ke-text);}
+.gt-ck[disabled]{cursor:default;}
+.gt-track{position:relative;border-left:1px solid rgba(255,255,255,.04);min-height:62px;}
+.gt-track .gtcols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(30,1fr);}
+.gt-track .gtcols i{border-left:1px solid rgba(255,255,255,.028);}
+.gt-bar{position:absolute;top:50%;transform:translateY(-50%);height:26px;border-radius:8px;font-size:11px;font-weight:600;white-space:nowrap;z-index:1;cursor:default;}
+.gt-barin{display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:8px;padding:0 8px;}
+.gt-bar .gtgap{position:absolute;top:0;bottom:0;right:0;border-radius:0 8px 8px 0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 4px,transparent 4px 8px);}
+.gt-lc{position:relative;cursor:help;}
+.gt-tip{position:fixed;max-width:280px;background:#262626;border:1px solid var(--ke-border);color:var(--ke-text);font-size:11px;font-weight:500;line-height:1.45;padding:9px 12px;border-radius:10px;box-shadow:0 14px 32px -12px rgba(0,0,0,.85);z-index:5000;pointer-events:none;opacity:0;transition:opacity .12s;}
+.gt-tip.show{opacity:1;}
+.gt-dl{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ke-orange);opacity:.55;z-index:3;}
+.gt-dl .gtm{position:absolute;top:-30px;left:-9px;width:18px;height:18px;border-radius:5px;background:var(--ke-orange);color:#1a1205;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.gt-hoy{position:absolute;top:-34px;bottom:0;width:0;border-left:2px solid rgba(255,255,255,.5);z-index:2;}
+.gt-hoy .gtdia{position:absolute;top:-6px;left:-5px;width:11px;height:11px;background:#cfcfcf;transform:rotate(45deg);}
+.gt-sum{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 16px;}
+.gt-sum .gtsh{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:14px 18px 8px;}
+.gt-sum .gtsh .gtdot{width:8px;height:8px;border-radius:50%;}
+.gt-sum .gtli{display:flex;justify-content:space-between;padding:8px 18px;font-size:12.5px;border-top:1px solid var(--ke-border);}
+.gt-sum .gtli .gtrg{color:var(--ke-muted);font-variant-numeric:tabular-nums;}
+.gt-sum .gtli .gtnm{display:flex;align-items:center;gap:8px;}
+.gt-sum .gtli .gtsq{width:8px;height:8px;border-radius:2px;flex:0 0 auto;}
+.gt-sum .gtpad{padding-bottom:12px;}
+.gt-wk{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.gt-wk .gtwh{display:flex;align-items:baseline;gap:10px;padding:16px 18px 4px;flex-wrap:wrap;}
+.gt-wk .gtwh .gtwt{font-family:'General Sans',sans-serif;font-weight:700;font-size:16px;}
+.gt-wk .gtwh .gtwc{font-size:11.5px;color:var(--ke-muted);}
+.gt-an{padding:12px 18px;border-top:1px solid var(--ke-border);}
+.gt-an .gtannm{font-weight:700;font-size:13px;}
+.gt-an .gtantag{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--ke-muted);}
+.gt-weeks{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;}
+.gt-wcell{display:flex;flex-direction:column;gap:3px;border:1px solid var(--ke-border);border-radius:10px;padding:7px 10px;background:rgba(255,255,255,.02);}
+.gt-wcell .gtwrow{display:flex;align-items:center;gap:8px;}
+.gt-wcell .gtwn{font-size:10px;font-weight:800;color:var(--ke-muted);letter-spacing:.06em;}
+.gt-wk-chk{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ke-muted);cursor:pointer;background:none;border:none;font-family:inherit;padding:3px 4px;border-radius:7px;transition:background .12s;}
+.gt-wk-chk:hover:not([disabled]){background:rgba(255,255,255,.05);color:var(--ke-text);}
+.gt-wk-chk .gtbx{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--ke-border);display:flex;align-items:center;justify-content:center;font-size:10px;color:#1a1205;}
+.gt-wk-chk.on .gtbx{background:var(--ke-orange);border-color:var(--ke-orange);}
+.gt-wk-chk.on{color:var(--ke-text);}
+.gt-wk-chk[disabled]{cursor:default;}
+.gt-stamp{font-size:9.5px;color:var(--ke-faint);}
+.gt-leg{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:14px 18px;font-size:11.5px;color:var(--ke-muted);}
+.gt-leg span{display:inline-flex;align-items:center;gap:7px;}
+.gt-leg i{width:12px;height:12px;border-radius:3px;display:inline-block;}
+/* ---- hitos por tarea (seguimiento fino) ---- */
+.gh-areah{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:14px 18px 6px;}
+.gh-areah .ghdot{width:8px;height:8px;border-radius:50%;}
+.gh-task{padding:14px 18px;border-top:1px solid var(--ke-border);}
+.gh-task-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.gh-tnm{font-weight:700;font-size:13.5px;}
+.gh-trg{font-size:11px;color:var(--ke-muted);font-weight:500;}
+.gh-tresp{font-size:11px;color:var(--ke-muted);}
+.gh-byc{font-size:11px;color:var(--ke-soft);cursor:pointer;border:1px solid var(--ke-border);border-radius:8px;padding:4px 10px;background:rgba(255,255,255,.03);font-family:inherit;}
+.gh-byc:hover{border-color:rgba(255,255,255,.2);}
+@keyframes ghpop{0%{transform:scale(.55);}55%{transform:scale(1.22);}100%{transform:scale(1);}}
+.gh-cc.gh-just .gh-ccic{animation:ghpop .36s cubic-bezier(.2,.8,.3,1.2);}
+/* sin glow al pasar el cursor sobre los bloques del Gantt */
+#gantt-body .ke-block:hover,#gantt-body .ke-block:focus-within{border-color:var(--ke-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.24);background-image:linear-gradient(158deg,rgba(255,255,255,.04),rgba(255,255,255,0) 55%);}
+.gh-hand{font-size:8.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ke-purple);border:1px dashed rgba(192,132,252,.4);border-radius:5px;padding:1px 5px;}
+/* madre: cards de progreso (solo reflejan el avance de clientes) */
+.gh-mpipe{display:flex;gap:10px;margin-top:12px;align-items:stretch;flex-wrap:wrap;}
+.gh-mc{flex:1;min-width:210px;position:relative;border:1px solid var(--ke-border);border-radius:14px;padding:14px 16px;overflow:hidden;background:rgba(255,255,255,.03);min-height:102px;}
+.gh-mfill{position:absolute;left:0;top:0;bottom:0;transition:width .5s cubic-bezier(.2,.7,.2,1);}
+.gh-mct{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;min-height:74px;}
+.gh-mst{font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ke-muted);}
+.gh-mlb{font-size:13.5px;font-weight:700;margin-top:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.gh-mpct{font-family:'General Sans',sans-serif;font-weight:800;font-size:23px;margin-top:auto;line-height:1;}
+.gh-mmeta{font-size:10.5px;color:var(--ke-muted);margin-top:3px;}
+.gh-mar{position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:4;color:var(--ke-faint);font-size:14px;}
+/* detalle por cliente: mismas cards */
+.gh-clients{margin-top:16px;border-top:1px dashed var(--ke-border);padding-top:14px;}
+.gh-rec{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ke-muted);margin:12px 0 8px;}
+.gh-clrow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;margin-bottom:10px;}
+.gh-clnm{font-size:12.5px;font-weight:600;}
+.gh-ccards{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;}
+.gh-cc{flex:1;min-width:190px;position:relative;border:1px solid var(--ke-border);border-radius:13px;padding:12px 14px;cursor:pointer;background:rgba(255,255,255,.02);min-height:66px;overflow:hidden;font-family:inherit;text-align:left;transition:border-color .15s;}
+.gh-cc[disabled]{cursor:default;}
+.gh-ccfill{position:absolute;inset:0;opacity:0;transition:opacity .2s;}
+.gh-cc.on .gh-ccfill{opacity:1;}
+.gh-ccct{position:relative;z-index:2;}
+.gh-ccst{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ke-muted);}
+.gh-ccic{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ke-border);display:flex;align-items:center;justify-content:center;font-size:9px;color:#111;flex:0 0 auto;}
+.gh-cclb{font-size:12.5px;font-weight:600;margin-top:9px;color:var(--ke-text);}
+.gh-ccar{position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:4;color:var(--ke-faint);font-size:14px;}
+@media(max-width:900px){.gt-sum,.gt-wk{grid-template-columns:1fr;}.gh-clrow{grid-template-columns:1fr;}}
 /* ---- inicio / home (glass dashboard) ---- */
 .hm-glass{background:rgba(29,29,29,.6);background-image:linear-gradient(158deg,rgba(255,255,255,.045),rgba(255,255,255,0) 55%);
   -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
@@ -3661,10 +3781,33 @@ async function delDoc(id){
 var ganttChecks=null, ganttBusy=false;
 const GANTT_URL='https://gantt-mensual-krabe.netlify.app/';
 const GANTT_AREA_ORDER={'KB-Status':0,'Sprint Review':1,'Comunicación':2,'Diseño':3};
+function ghPeriodo(){ const n=new Date(); return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0'); }
+var ganttHitos=null, _ghMap={}, ghExpand={}, _ghJust=null;
 async function loadGantt(){
   const {data,error}=await sb.from('gantt_checks').select('*').order('area_name').order('analyst').order('task');
-  if(error){ganttChecks=[];return error;}
-  ganttChecks=(data||[]).map((c,i)=>({...c,_i:i})); return null;
+  if(error){ganttChecks=[];} else { ganttChecks=(data||[]).map((c,i)=>({...c,_i:i})); }
+  const {data:hd,error:he}=await sb.from('gantt_hitos').select('*').eq('periodo',ghPeriodo());
+  if(he){ ganttHitos=[]; } else { ganttHitos=hd||[]; }
+  return error||he||null;
+}
+function ghBuildMap(){ _ghMap={}; (ganttHitos||[]).forEach(r=>{_ghMap[r.id]=r;}); }
+function ghId(area,task,hk,cli){ return ghPeriodo()+'|'+area+'|'+task+'|'+hk+'|'+(cli||'-'); }
+function ghGet(area,task,hk,cli){ return _ghMap[ghId(area,task,hk,cli)]||null; }
+function ghWho(r){ if(!r)return ''; let nm=(r.done_by||r.updated_by||'').split('@')[0]||''; nm=nm.charAt(0).toUpperCase()+nm.slice(1); let dt=''; const t=r.done_at||r.updated_at; if(t){try{dt=new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'short'});}catch(e){}} return nm+(dt?(' · '+dt):''); }
+function ghExpandToggle(k){ ghExpand[k]=!ghExpand[k]; renderGantt(); }
+async function ghToggle(area,task,hk,label,cli){
+  if(!canEdit()){toast('Sin permisos de edición');return;}
+  if(ganttBusy)return;
+  const id=ghId(area,task,hk,cli), prev=_ghMap[id], nv=!(prev&&prev.done);
+  const row={id,periodo:ghPeriodo(),area,task,hito_key:hk,hito_label:label,cliente:cli||null,done:nv,done_by:nv?user.email:null,done_at:nv?new Date().toISOString():null,updated_at:new Date().toISOString(),updated_by:user.email};
+  _ghMap[id]=row;
+  const ex=(ganttHitos||[]).find(r=>r.id===id); if(ex)Object.assign(ex,row); else { ganttHitos=ganttHitos||[]; ganttHitos.push(row); }
+  _ghJust=nv?id:null;
+  renderGantt(); ganttBusy=true; busyOn();
+  const {error}=await sb.from('gantt_hitos').upsert(row);
+  ganttBusy=false; busyOff();
+  if(error){ if(prev)Object.assign(_ghMap[id],prev); else delete _ghMap[id]; renderGantt(); toast('Error al guardar: '+error.message); return; }
+  toast(nv?'Hito marcado ✔':'Hito desmarcado');
 }
 function fitGanttIframe(){
   const f=document.getElementById('gantt-frame'); if(!f)return;
@@ -3675,50 +3818,196 @@ function fitGanttIframe(){
   if(over>1){ hpx=Math.max(420,hpx-over-1); f.style.height=hpx+'px'; }
 }
 window.addEventListener('resize',()=>{ if(document.getElementById('gantt-frame'))fitGanttIframe(); });
+const GT_AREAS=[
+ {id:'com',name:'Comunicación',col:'var(--ke-purple)',rgb:'192,132,252',team:[{name:'Yaelí García',short:'Yaelí'},{name:'Victoria Nordenstahl',short:'Victoria'}],
+  tasks:[
+   {label:'Solicitud de focos de comunicación',a:1,b:3,desc:'Pedir los focos de comunicación del mes para saber con qué armar la planificación. Entre el 1 y el 3.',hitos:[{k:'solic',label:'Focos solicitados',d:'Se pidieron los focos del mes'},{k:'recib',label:'Focos recibidos',d:'Llegaron los focos para planificar'}]},
+   {label:'Reportes',a:1,b:5,gap:2,desc:'Reportes con el nuevo formato: 5 días de trabajo (1 al 5) + 2 de gap por fines de semana/feriados (visible hasta el 7). Deadline: día 7.',hitos:[{k:'armados',label:'Reportes armados',d:'Se armaron los reportes del mes'},{k:'enviados',label:'Reportes enviados',d:'Se enviaron a los clientes'}]},
+   {label:'Planificaciones',a:7,b:21,desc:'Del 7 al 21 (coincide con el inicio de correcciones finales). Siempre planificar el mes correspondiente + la 1era semana del mes siguiente.',hitos:[{k:'iniciada',label:'Planificación iniciada',d:'Se empezó a armar la planificación'},{k:'enviada_dis',label:'Enviada a diseño',handoff:'out',d:'Se le pasó la planificación a la diseñadora'}]},
+   {label:'Correcciones finales',a:21,b:30,desc:'Correcciones finales, del 21 al 30.',hitos:[{k:'iniciadas',label:'Correcciones iniciadas',d:'Se arrancaron las correcciones'},{k:'enviadas',label:'Correcciones enviadas',d:'Se enviaron las correcciones'}]}],
+  ms:[{d:7,label:'Deadline reportes'},{d:21,label:'Deadline planificaciones'}]},
+ {id:'dis',name:'Diseño',col:'var(--ke-green)',rgb:'77,204,128',team:[{name:'Macarena Dolhagaray',short:'Macarena'},{name:'Celeste Carlos',short:'Celeste'}],
+  tasks:[
+   {label:'Cierre pendientes mes anterior',a:1,b:6,desc:'Cierre de pendientes del mes anterior. Deadline: día 6.',hitos:[{k:'revisados',label:'Pendientes revisados',d:'Se revisaron los pendientes del mes anterior'},{k:'cerrados',label:'Pendientes cerrados',d:'Quedaron cerrados'}]},
+   {label:'Planificaciones',a:5,b:24,desc:'Del 5 al 24. Siempre diseñar la planificación del mes correspondiente + la 1era semana del mes siguiente.',hitos:[{k:'recibida',label:'Planificación recibida',handoff:'in',d:'La diseñadora recibió la planificación de Comunicación'},{k:'proceso',label:'En proceso',d:'Está trabajando en el diseño'},{k:'entregada',label:'Entregada',d:'Diseño finalizado y entregado'}]},
+   {label:'Diseño de pedidos de piezas',a:18,b:30,desc:'Diseño de pedidos de piezas, del 18 al 30.',hitos:[{k:'recibidos',label:'Pedidos recibidos',d:'Llegaron los pedidos de piezas'},{k:'proceso',label:'En proceso',d:'En diseño'},{k:'entregados',label:'Entregados',d:'Piezas entregadas'}]},
+   {label:'Correcciones finales',a:25,b:30,desc:'Correcciones finales, del 25 hasta el inicio del cierre de pendientes del mes siguiente.',hitos:[{k:'recibidas',label:'Correcciones recibidas',d:'Llegaron las correcciones'},{k:'entregadas',label:'Entregadas',d:'Correcciones aplicadas y entregadas'}]}],
+  ms:[{d:6,label:'Deadline cierre pendientes'},{d:24,label:'Deadline planificaciones'}]}
+];
+const GT_TEAM=[{name:'Yaelí García',short:'Yaelí',tag:'CM'},{name:'Victoria Nordenstahl',short:'Victoria',tag:'CM'},{name:'Macarena Dolhagaray',short:'Macarena',tag:'DG'},{name:'Celeste Carlos',short:'Celeste',tag:'DG'}];
+var gtFilter='ambas', _gtMap={}, gtDay=null;
+function gtRealDay(){ return Math.min(30,Math.max(1,new Date().getDate())); }
+function gtDayStep(n){ const v=(gtDay==null?gtRealDay():gtDay)+n; gtDay=Math.min(30,Math.max(1,v)); renderGantt(); }
+function gtDayHoy(){ gtDay=null; renderGantt(); }
+function gtBuildMap(){ _gtMap={}; (ganttChecks||[]).forEach(r=>{_gtMap[r.id]=r;}); }
+function gtGet(id){ return _gtMap[id]||null; }
+function gtStamp(id){ const r=gtGet(id); if(!r||!r.done)return ''; const t=r.checked_at||r.updated_at; if(!t)return ''; try{return new Date(t).toLocaleString('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});}catch(e){return '';} }
 async function renderGantt(){
   const host=document.getElementById('gantt-body'); if(!host)return;
   if(ganttChecks===null){
-    host.innerHTML='<div style="padding:48px;text-align:center;color:var(--ke-muted);">Cargando checks…</div>';
+    host.innerHTML='<div style="padding:48px;text-align:center;color:var(--ke-muted);">Cargando Gantt…</div>';
     const e=await loadGantt();
-    if(e){ host.innerHTML='<div style="padding:48px;text-align:center;color:var(--ke-muted);">No se pudieron cargar los checks.</div>'; return; }
+    if(e){ host.innerHTML='<div style="padding:48px;text-align:center;color:var(--ke-muted);">No se pudo cargar el Gantt.</div>'; return; }
   }
-  const rows=ganttChecks||[];
+  gtBuildMap(); ghBuildMap();
   const ed=canEdit();
-  let html=`<div class="ke-pg-header"><div><div class="ke-eyebrow">Seguimiento del equipo · checks semanales</div><div class="ke-pg-title">GANTT<br><span>MENSUAL</span></div><div class="ke-pg-sub">Entregables semanales por área y analista.${ed?' Tocá un check para marcarlo.':' (solo lectura)'}</div></div></div>`;
-  const areas=[...new Set(rows.map(r=>r.area_name))].sort((a,b)=>((GANTT_AREA_ORDER[a]??99)-(GANTT_AREA_ORDER[b]??99))||String(a).localeCompare(String(b)));
-  if(!areas.length){
-    html+='<div class="ke-block"><div class="ke-block-top"></div><div style="padding:34px;text-align:center;color:var(--ke-muted);">No hay checks cargados todavía.</div></div>';
-    host.innerHTML=html; return;
-  }
-  for(const area of areas){
-    const ar=rows.filter(r=>r.area_name===area);
-    const done=ar.filter(r=>r.done).length, tot=ar.length, pct=tot?Math.round(done/tot*100):0;
-    const col=pct>=100?'var(--st-ok)':pct>=50?'var(--st-warn)':'var(--st-bad)';
-    html+=`<div class="ke-block"><div class="ke-block-top"></div>`;
-    html+=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px 2px;"><div style="font-family:'General Sans',sans-serif;font-weight:700;font-size:15px;">${esc(area)}</div><span class="gn-prog"><span class="gn-prog-txt" style="color:${col}">${done}/${tot}</span><span class="gn-bar"><span style="width:${pct}%;background:${col}"></span></span></span></div>`;
-    html+=`<div style="padding:2px 18px 12px;">`;
-    const analysts=[...new Set(ar.map(r=>r.analyst))].sort((a,b)=>String(a).localeCompare(String(b)));
-    for(const an of analysts){
-      const items=ar.filter(r=>r.analyst===an).sort((a,b)=>String(a.task).localeCompare(String(b.task),'es',{numeric:true}));
-      html+=`<div class="gn-an"><div class="gn-an-nm">${esc(an)}</div><div class="gn-checks">`;
-      for(const c of items){
-        const tip=c.done&&c.updated_by?('Último: '+c.updated_by):'';
-        html+=`<button class="gn-chk ${c.done?'on':''}" ${ed?`onclick="ganttToggle(${c._i})"`:'disabled'} title="${esc(tip)}"><span class="gn-box">${c.done?'✓':''}</span>${esc(c.task)}</button>`;
+  const realDay=gtRealDay();
+  const dcur=(gtDay==null?realDay:gtDay);
+  const isHoy=(dcur===realDay);
+  let html=`<div class="ke-pg-header"><div><div class="ke-eyebrow">Seguimiento del equipo · ritmo de deadlines</div><div class="ke-pg-title">GANTT<br><span>MENSUAL</span></div><div class="ke-pg-sub">Comunicación y Diseño · ritmo de deadlines por área · ciclo de 30 días.${ed?' Tocá un check para marcarlo.':' (solo lectura)'}</div></div></div>`;
+  // toolbar
+  html+='<div class="gt-tools"><span style="font-size:10px;letter-spacing:.14em;color:var(--ke-muted);font-weight:700;">VER</span>'+
+    '<span class="gt-seg">'+[['ambas','Ambas'],['com','Comunicación'],['dis','Diseño']].map(f=>`<button class="${gtFilter===f[0]?'on':''}" onclick="gtSetFilter('${f[0]}')">${f[1]}</button>`).join('')+'</span>'+
+    '<button class="gt-btn" onclick="gtExportCSV()">Exportar CSV</button>'+
+    `<div class="gt-day"><button class="gt-step" title="Día anterior" ${dcur<=1?'disabled':''} onclick="gtDayStep(-1)">‹</button>`+
+    `<b>${dcur}</b><span style="color:var(--ke-muted);font-size:11px;">día</span>`+
+    `<button class="gt-step" title="Día siguiente" ${dcur>=30?'disabled':''} onclick="gtDayStep(1)">›</button>`+
+    `<button class="gt-hoybtn ${isHoy?'on':''}" title="Volver a hoy" onclick="gtDayHoy()">HOY</button></div></div>`;
+  // timeline
+  const shown=GT_AREAS.filter(a=>gtFilter==='ambas'||gtFilter===a.id);
+  html+='<div class="ke-block gt-wrap"><div class="gt-grid">';
+  let days=''; for(let d=1;d<=30;d++)days+=`<div class="gtd ${d===dcur?'gttoday':''}">${d}</div>`;
+  html+=`<div class="gt-row gt-head"><div class="gt-lbl">Área / Tarea</div><div class="gt-days">${days}</div></div>`;
+  shown.forEach(area=>{
+    html+=`<div class="gt-row"><div class="gt-area-h"><span class="gtdot" style="background:${area.col}"></span>${esc(area.name)}</div></div>`;
+    area.tasks.forEach((t,ti)=>{
+      const left=(t.a-1)/30*100, width=(t.b-t.a+1)/30*100, gapW=t.gap?(t.gap/(t.b-t.a+1)*100):0;
+      let cols=''; for(let d=0;d<30;d++)cols+='<i></i>';
+      let overlay=`<div class="gt-hoy" style="left:${(dcur-0.5)/30*100}%">${ti===0?'<div class="gtdia"></div>':''}</div>`;
+      overlay+=area.ms.map(m=>`<div class="gt-dl" style="left:${(m.d-0.5)/30*100}%" title="${esc(m.label)}">${ti===0?'<div class="gtm">!</div>':''}</div>`).join('');
+      const resp=area.team.map(p=>`<span class="gt-resp"><span class="gtdot" style="background:${area.col}"></span>${esc(p.short)}</span>`).join('');
+      const tip=(t.desc||'');
+      html+=`<div class="gt-row gt-task"><div class="gt-lc" data-tip="${esc(tip)}"><div class="gttl">${esc(t.label)}</div><div class="gttr">Día ${t.a} a ${t.b}</div><div class="gt-resps">${resp}</div></div>`+
+        `<div class="gt-track"><div class="gtcols">${cols}</div>${overlay}`+
+        `<div class="gt-bar" data-tip="${esc(tip)}" style="left:${left}%;width:${width}%;background:rgba(${area.rgb},.16);border:1px solid rgba(${area.rgb},.5);color:${area.col};"><span class="gt-barin">${esc(t.label)}</span>${gapW?`<span class="gtgap" style="width:${gapW}%"></span>`:''}</div>`+
+        `</div></div>`;
+    });
+  });
+  html+='</div></div>';
+  // seguimiento por hitos de cada tarea
+  html+='<div class="gh-section"><div class="gt-sec-h" style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ke-muted);margin:2px 2px 10px;">Seguimiento por hitos · '+esc(ghPeriodo())+'</div>';
+  shown.forEach(area=>{
+    html+=`<div class="ke-block"><div class="gh-areah"><span class="ghdot" style="background:${area.col}"></span>${esc(area.name)}</div>`;
+    const areaRes=(typeof resources!=='undefined'&&resources)?resources.filter(r=>(r.area||'')===area.id):[];
+    area.tasks.forEach(t=>{
+      const taskKey=area.id+'::'+t.label, expanded=!!ghExpand[taskKey];
+      const hitos=(t.hitos||[]);
+      let uni=[]; areaRes.forEach(res=>{ let cs=[]; if(typeof resCli==='function'){try{cs=resCli(res).map(x=>x.cuenta||x).filter(Boolean);}catch(e){}} cs.forEach(c=>uni.push(c)); });
+      uni=[...new Set(uni)]; const M=uni.length;
+      const segs=hitos.map((hk,hi)=>{
+        const dn=uni.filter(cli=>{const r=ghGet(area.id,t.label,hk.k,cli);return r&&r.done;}).length;
+        const pct=M?Math.round(dn/M*100):0;
+        const fill=`<div class="gh-mfill" style="width:${pct}%;background:linear-gradient(90deg,rgba(${area.rgb},.28),rgba(${area.rgb},.12));${pct>0?`border-right:1px solid rgba(${area.rgb},.5);`:''}"></div>`;
+        const stTxt=pct===100?'Completo':(pct>0?'En progreso':'Sin empezar');
+        const hb=hk.handoff==='out'?'<span class="gh-hand">handoff →</span>':(hk.handoff==='in'?'<span class="gh-hand">← handoff</span>':'');
+        const arrow=hi<hitos.length-1?'<span class="gh-mar">›</span>':'';
+        return `<div class="gh-mc">${fill}<div class="gh-mct"><div class="gh-mst">${stTxt}</div><div class="gh-mlb">${esc(hk.label)} ${hb}</div><div class="gh-mpct" style="color:${pct>0?area.col:'var(--ke-muted)'}">${pct}%</div><div class="gh-mmeta">${dn} de ${M} cuenta${M===1?'':'s'}</div></div>${arrow}</div>`;
+      }).join('');
+      html+=`<div class="gh-task"><div class="gh-task-top"><div><span class="gh-tnm">${esc(t.label)}</span> <span class="gh-trg">· Día ${t.a} a ${t.b} · ${M} cuenta${M===1?'':'s'}</span></div>`+
+        `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;"><button class="gh-byc" onclick="ghExpandToggle('${esc(taskKey)}')">${expanded?'ocultar detalle ▴':'detalle por cliente ▾'}</button></div></div>`;
+      html+=`<div class="gh-mpipe">${segs}</div>`;
+      if(expanded){
+        html+='<div class="gh-clients">';
+        if(!areaRes.length) html+='<div style="color:var(--ke-faint);font-size:11px;padding:2px 0;">No hay recursos cargados para esta área en Equipo &amp; Recursos.</div>';
+        areaRes.forEach(res=>{
+          let cuentas=[]; if(typeof resCli==='function'){try{cuentas=resCli(res).map(x=>x.cuenta||x).filter(Boolean);}catch(e){}} cuentas=[...new Set(cuentas)];
+          html+=`<div class="gh-rec">${esc(res.nombre||'—')} · ${cuentas.length} cuenta${cuentas.length===1?'':'s'}</div>`;
+          if(!cuentas.length){ html+='<div style="color:var(--ke-faint);font-size:11px;padding:2px 0 6px;">Sin cuentas asignadas</div>'; return; }
+          cuentas.forEach(cli=>{
+            const cards=hitos.map((hk,hi)=>{
+              const r=ghGet(area.id,t.label,hk.k,cli),on=r&&r.done;
+              const fill=on?`<div class="gh-ccfill" style="background:linear-gradient(135deg,rgba(${area.rgb},.18),rgba(${area.rgb},.05));"></div>`:'<div class="gh-ccfill"></div>';
+              const brd=on?`border-color:rgba(${area.rgb},.5);`:'';
+              const icStyle=on?`style="background:${area.col};border-color:${area.col};"`:'';
+              const stTxt=on?`<span style="color:${area.col}">Hecho</span>`:'Pendiente';
+              const hb=hk.handoff==='out'?'<span class="gh-hand">handoff →</span>':(hk.handoff==='in'?'<span class="gh-hand">← handoff</span>':'');
+              const jc=(ghId(area.id,t.label,hk.k,cli)===_ghJust)?' gh-just':'';
+              const arrow=hi<hitos.length-1?'<span class="gh-ccar">›</span>':'';
+              return `<button class="gh-cc ${on?'on':''}${jc}" style="${brd}" ${ed?`onclick="ghToggle('${area.id}','${esc(t.label)}','${hk.k}','${esc(hk.label)}','${esc(String(cli)).replace(/'/g,"\\'")}')"`:'disabled'}>${fill}<div class="gh-ccct"><div class="gh-ccst"><span class="gh-ccic" ${icStyle}>${on?'✓':''}</span>${stTxt}</div><div class="gh-cclb">${esc(hk.label)} ${hb}</div></div>${arrow}</button>`;
+            }).join('');
+            html+=`<div class="gh-clrow"><div class="gh-clnm">${esc(cli)}</div><div class="gh-ccards">${cards}</div></div>`;
+          });
+        });
+        html+='</div>';
       }
-      html+=`</div></div>`;
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  html+='</div>';
+  // summary por área
+  html+='<div class="gt-sum">';
+  shown.forEach(area=>{
+    const active=area.tasks.filter(t=>dcur>=t.a&&dcur<=t.b);
+    html+=`<div class="ke-block"><div class="gtsh"><span class="gtdot" style="background:${area.col}"></span>${esc(area.name)} · día ${dcur}</div><div class="gtpad">`+
+      (active.length?active.map(t=>`<div class="gtli"><span class="gtnm"><span class="gtsq" style="background:${area.col}"></span>${esc(t.label)}</span><span class="gtrg">${t.a}–${t.b}</span></div>`).join(''):'<div class="gtli"><span class="gtnm" style="color:var(--ke-muted);">Sin tareas activas hoy</span></div>')+
+      '</div></div>';
+  });
+  html+='</div>';
+  // weekly: Sprint Review + KB-Status
+  html+='<div class="gt-sec-h" style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ke-muted);margin:6px 2px 10px;">Ritmo semanal del equipo</div>';
+  html+='<div class="gt-wk">';
+  html+='<div class="ke-block"><div class="gtwh"><span class="gtwt">Sprint Review</span><span class="gtwc">check inicio (lun) y fin (vie) · 4 semanas</span></div>';
+  GT_TEAM.forEach(p=>{
+    let weeks='';
+    for(let w=1;w<=4;w++){
+      const iId='sprint|'+p.name+'|S'+w+'|ini', fId='sprint|'+p.name+'|S'+w+'|fin';
+      const io=gtGet(iId)&&gtGet(iId).done, fo=gtGet(fId)&&gtGet(fId).done;
+      const st=gtStamp(iId)||gtStamp(fId);
+      weeks+=`<div class="gt-wcell"><div class="gtwrow"><span class="gtwn">S${w}</span>`+
+        `<button class="gt-wk-chk ${io?'on':''}" data-tip="Inicio del sprint (lunes) · Semana ${w} · ${esc(p.short)}" ${ed?`onclick="gtToggle('${iId}','sprint','Sprint Review','${esc(p.name)}','Sprint Review · Semana ${w} · Inicio')"`:'disabled'}><span class="gtbx">${io?'✓':''}</span>Ini</button>`+
+        `<button class="gt-wk-chk ${fo?'on':''}" data-tip="Fin del sprint (viernes) · Semana ${w} · ${esc(p.short)}" ${ed?`onclick="gtToggle('${fId}','sprint','Sprint Review','${esc(p.name)}','Sprint Review · Semana ${w} · Fin')"`:'disabled'}><span class="gtbx">${fo?'✓':''}</span>Fin</button></div>`+
+        (st?`<span class="gt-stamp">${esc(st)}</span>`:'')+`</div>`;
     }
-    html+=`</div></div>`;
-  }
+    html+=`<div class="gt-an"><span class="gtannm">${esc(p.short)}</span> <span class="gtantag">${p.tag}</span><div class="gt-weeks">${weeks}</div></div>`;
+  });
+  html+='</div>';
+  html+='<div class="ke-block"><div class="gtwh"><span class="gtwt">KB-Status</span><span class="gtwc">semana cerrada · todos los jueves</span></div>';
+  GT_TEAM.forEach(p=>{
+    let weeks='';
+    for(let w=1;w<=4;w++){
+      const id='kb|'+p.name+'|S'+w; const on=gtGet(id)&&gtGet(id).done; const st=gtStamp(id);
+      weeks+=`<div class="gt-wcell"><div class="gtwrow"><button class="gt-wk-chk ${on?'on':''}" data-tip="KB-Status cerrado (jueves) · Semana ${w} · ${esc(p.short)}" ${ed?`onclick="gtToggle('${id}','kb','KB-Status','${esc(p.name)}','KB-Status · Semana ${w} (jueves)')"`:'disabled'}><span class="gtbx">${on?'✓':''}</span>Jue</button><span class="gtwn">S${w}</span></div>`+(st?`<span class="gt-stamp">${esc(st)}</span>`:'')+`</div>`;
+    }
+    html+=`<div class="gt-an"><span class="gtannm">${esc(p.short)}</span> <span class="gtantag">${p.tag}</span><div class="gt-weeks">${weeks}</div></div>`;
+  });
+  html+='</div></div>';
+  // legend
+  html+='<div class="ke-block gt-leg"><span><i style="background:var(--ke-purple)"></i>Comunicación</span><span><i style="background:var(--ke-green)"></i>Diseño</span><span><i style="background:var(--ke-orange)"></i>Deadline / hito</span></div>';
   host.innerHTML=html;
+  gtTipInit();
 }
-async function ganttToggle(i){
+function gtSetFilter(f){ gtFilter=f; renderGantt(); }
+var _gtTipOn=false,_gtTipEl=null;
+function gtTipInit(){
+  if(_gtTipOn)return; _gtTipOn=true;
+  _gtTipEl=document.createElement('div'); _gtTipEl.className='gt-tip'; document.body.appendChild(_gtTipEl);
+  const place=(e)=>{ const pad=14, w=_gtTipEl.offsetWidth, h=_gtTipEl.offsetHeight; let x=e.clientX+pad, y=e.clientY+pad; if(x+w>window.innerWidth-8)x=e.clientX-w-pad; if(y+h>window.innerHeight-8)y=e.clientY-h-pad; _gtTipEl.style.left=x+'px'; _gtTipEl.style.top=y+'px'; };
+  document.addEventListener('mouseover',e=>{ const t=e.target.closest&&e.target.closest('[data-tip]'); if(t&&t.getAttribute('data-tip')){ _gtTipEl.textContent=t.getAttribute('data-tip'); _gtTipEl.classList.add('show'); place(e); } });
+  document.addEventListener('mousemove',e=>{ if(_gtTipEl.classList.contains('show'))place(e); });
+  document.addEventListener('mouseout',e=>{ const t=e.target.closest&&e.target.closest('[data-tip]'); if(t)_gtTipEl.classList.remove('show'); });
+}
+async function gtToggle(id,area,area_name,analyst,task){
   if(!canEdit()){toast('Sin permisos de edición');return;}
-  const c=ganttChecks&&ganttChecks[i]; if(!c||ganttBusy)return;
-  const nv=!c.done; c.done=nv; renderGantt(); ganttBusy=true; busyOn();
-  const {error}=await sb.from('gantt_checks').update({done:nv,checked_at:nv?new Date().toISOString():null,updated_at:new Date().toISOString(),updated_by:user.email}).eq('id',c.id);
+  if(ganttBusy)return;
+  const prev=gtGet(id), nv=!(prev&&prev.done);
+  const row={id,area,area_name,analyst,task,done:nv,checked_at:nv?new Date().toISOString():null,updated_at:new Date().toISOString(),updated_by:user.email};
+  _gtMap[id]=row;
+  const existing=(ganttChecks||[]).find(r=>r.id===id);
+  if(existing)Object.assign(existing,row); else { ganttChecks=ganttChecks||[]; ganttChecks.push(row); }
+  renderGantt(); ganttBusy=true; busyOn();
+  const {error}=await sb.from('gantt_checks').upsert(row);
   ganttBusy=false; busyOff();
-  if(error){ c.done=!nv; renderGantt(); toast('Error al guardar: '+error.message); return; }
-  toast(nv?'Entregable completado ✔':'Marcado como pendiente');
+  if(error){ if(prev)Object.assign(_gtMap[id],prev); else delete _gtMap[id]; renderGantt(); toast('Error al guardar: '+error.message); return; }
+  toast(nv?'Marcado ✔':'Desmarcado');
+}
+function gtExportCSV(){
+  const rows=[['area','area_name','analyst','task','done','checked_at','updated_by']];
+  (ganttChecks||[]).forEach(r=>rows.push([r.area||'',r.area_name||'',r.analyst||'',r.task||'',r.done?'si':'no',r.checked_at||'',r.updated_by||'']));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}), url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='gantt_checks.csv'; a.click(); URL.revokeObjectURL(url);
+  toast('CSV exportado ✔');
 }
 /* ===== Tiendas y sites · pipeline continuo ===== */
 var tiendas=null, tiBusy=false, tiExpand={}, tiDateEdit=null, tiMenuId=null, tiDatosId=null;
