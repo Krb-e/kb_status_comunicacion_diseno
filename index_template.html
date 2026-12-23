@@ -582,6 +582,22 @@ textarea.autogrow{overflow:hidden;resize:none;transition:height .1s;}
 .doc-del:hover{background:rgba(220,80,80,.2);color:#f0b4b4;}
 @media(max-width:1000px){.doc-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:560px){.doc-grid{grid-template-columns:1fr;}}
+/* documentos · tarjetas visuales */
+.dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px;}
+.dv-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--ke-border);border-radius:16px;background:rgba(255,255,255,.02);overflow:hidden;transition:border-color .18s,transform .18s;}
+.dv-card:hover{border-color:rgba(255,255,255,.2);transform:translateY(-3px);}
+.dv-open{display:flex;flex-direction:column;flex:1;text-decoration:none;color:var(--ke-text);}
+.dv-top{height:80px;display:flex;align-items:center;justify-content:center;position:relative;}
+.dv-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;}
+.dv-ic svg{width:21px;height:21px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.dv-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:5px;flex:1;}
+.dv-cat{font-size:8.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;}
+.dv-t{font-size:13.5px;font-weight:700;line-height:1.28;}
+.dv-s{font-size:11px;color:var(--ke-muted);line-height:1.4;}
+.dv-foot{margin-top:auto;padding-top:9px;font-size:10.5px;color:var(--ke-soft);display:flex;align-items:center;gap:5px;}
+.dv-del{position:absolute;top:8px;right:8px;z-index:4;width:24px;height:24px;border:none;border-radius:8px;background:rgba(0,0,0,.35);color:var(--ke-muted);cursor:pointer;font-size:12px;line-height:1;opacity:0;transition:opacity .15s,background .15s;}
+.dv-card:hover .dv-del{opacity:1;}
+.dv-del:hover{background:rgba(220,80,80,.25);color:#f0b4b4;}
 @media(max-width:1000px){.hm-grid{grid-template-columns:1fr 1fr;}.hm-links{grid-template-columns:1fr 1fr;}.hm-acc-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:560px){.hm-grid{grid-template-columns:1fr;}.hm-links{grid-template-columns:1fr;}.hm-acc-grid{grid-template-columns:1fr;}}
 /* ---- horas del equipo ---- */
@@ -2106,7 +2122,7 @@ var saArea={};
 function toggleSaArea(id,A){ saArea[id]=A; renderStatusAll(); }
 /* ---- regla jueves: un status está al día si se guardó en el último jueves ---- */
 function lastThursday(ref){ const d=new Date(ref); d.setHours(0,0,0,0); const diff=(d.getDay()-4+7)%7; d.setDate(d.getDate()-diff); return d; }
-function areaLastUpdate(c,A){ const h=getHist(c).filter(e=>e.area===A&&e.fecha); if(!h.length)return null; return h.reduce((m,e)=>{const t=new Date(e.fecha);return(!m||t>m)?t:m;},null); }
+function areaLastUpdate(c,A){ const h=getHist(c).filter(e=>e.area===A&&e.fecha); let m=h.length?h.reduce((mx,e)=>{const t=new Date(e.fecha);return(!mx||t>mx)?t:mx;},null):null; const au=c[A+'_updated_at']; if(au){ const t=new Date(au); if(!m||t>m)m=t; } return m; }
 function curYM(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
 function staleActive(){ return !!(month && !month.cerrado && monthId===curYM()); }
 function editedThisWeek(c){ return !!(c.updated_at && new Date(c.updated_at)>=lastThursday(new Date())); }
@@ -2114,9 +2130,11 @@ function kpiEditedThisWeek(c){ return !!(c.kpi_updated_at && new Date(c.kpi_upda
 function areaStale(c,A){
   if(c.no_amerita) return false;
   if(!staleActive()) return false;
-  // Independencia total: cada área está "al día" SOLO si guardó su propio accionable
-  // (entrada de status del área) dentro de la semana en curso. Nada más la pone al día.
-  const lu=areaLastUpdate(c,A); if(lu){ const d=new Date(lu); d.setHours(0,0,0,0); if(d>=lastThursday(new Date())) return false; }
+  const thu=lastThursday(new Date());
+  // al día si se archivó el accionable del área esta semana...
+  const lu=areaLastUpdate(c,A); if(lu){ const d=new Date(lu); d.setHours(0,0,0,0); if(d>=thu) return false; }
+  // ...o si se editó/guardó el status del área esta semana (edición inline)
+  const au=c[A+'_updated_at']; if(au){ const d2=new Date(au); if(d2>=thu) return false; }
   return true;
 }
 function updLbl(c,A){ const lu=areaLastUpdate(c,A); return lu?('act. '+lu.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'})):'sin cargar'; }
@@ -2253,7 +2271,10 @@ async function sset(id,field,val,el){
   pushUndo('kb_clients',id,'id',field,prev,`${c.cuenta} · ${field}`);
   c[field]=val;
   if(el&&el.classList)el.classList.add('fx-saving'); busyOn();
-  const {error}=await sb.from('kb_clients').update({[field]:val,updated_at:new Date().toISOString(),updated_by:user.email}).eq('id',id);
+  const _patch={[field]:val,updated_at:new Date().toISOString(),updated_by:user.email};
+  const _am=/^(com|dis)_(sit|acc|imp)$/.exec(field);
+  if(_am){ const col=_am[1]+'_updated_at'; _patch[col]=new Date().toISOString(); c[col]=_patch[col]; }
+  const {error}=await sb.from('kb_clients').update(_patch).eq('id',id);
   busyOff(); if(el&&el.classList)el.classList.remove('fx-saving');
   if(error){toast('Error al guardar: '+error.message);return;}
   logAudit('update','status',c.cuenta,field,prev,val);
@@ -3744,13 +3765,29 @@ async function renderDocs(){
   kbDocs.forEach(d=>{ const k=d.categoria||'General'; (cats[k]=cats[k]||[]).push(d); });
   let html='';
   Object.keys(cats).sort().forEach(cat=>{
-    html+='<div class="ke-block"><div class="ke-bh"><span class="ke-bt">'+esc(cat)+'</span><span class="mini-note">'+cats[cat].length+' doc'+(cats[cat].length>1?'s':'')+'</span></div><div class="doc-grid">';
+    html+='<div class="ke-block"><div class="ke-bh"><span class="ke-bt">'+esc(cat)+'</span><span class="mini-note">'+cats[cat].length+' doc'+(cats[cat].length>1?'s':'')+'</span></div><div class="dv-grid">';
     cats[cat].forEach(d=>{
-      html+='<div class="doc-card"><a class="doc-open" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer"><div class="doc-t">'+esc(d.titulo)+' <span class="hm-acc-ext">↗</span></div>'+(d.descripcion?'<div class="doc-s">'+esc(d.descripcion)+'</div>':'')+'</a>'+(canEditDocs()?'<button class="doc-del" title="Quitar" onclick="delDoc(\''+d.id+'\')">✕</button>':'')+'</div>';
+      const dk=docKind(d.url), rgb=dk.col;
+      html+='<div class="dv-card">'+
+        (canEditDocs()?'<button class="dv-del" title="Quitar" onclick="delDoc(\''+d.id+'\')">✕</button>':'')+
+        '<a class="dv-open" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+
+        '<div class="dv-top" style="background:linear-gradient(150deg,rgba('+rgb+',.18),rgba('+rgb+',.04));"><span class="dv-ic" style="background:rgba('+rgb+',.18);color:rgb('+rgb+');stroke:rgb('+rgb+');">'+dk.ic+'</span></div>'+
+        '<div class="dv-body"><div class="dv-cat" style="color:rgb('+rgb+')">'+esc(dk.label)+'</div><div class="dv-t">'+esc(d.titulo)+'</div>'+
+        (d.descripcion?'<div class="dv-s">'+esc(d.descripcion)+'</div>':'')+
+        '<div class="dv-foot">Abrir <span style="color:rgb('+rgb+')">↗</span></div></div></a></div>';
     });
     html+='</div></div>';
   });
   host.innerHTML=html;
+}
+function docKind(url){
+  const u=(url||'').toLowerCase();
+  if(u.includes('spreadsheets')||u.includes('/sheet')||u.includes('.xlsx')||u.includes('.csv')) return {label:'Planilla',col:'77,204,128',ic:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>'};
+  if(u.includes('/document')||u.includes('docs.google.com/document')) return {label:'Documento',col:'79,163,255',ic:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>'};
+  if(u.includes('notion.')) return {label:'Notion',col:'192,132,252',ic:'<svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12a0 0 0 010 0H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>'};
+  if(u.includes('drive.google')||u.includes('/folders/')) return {label:'Carpeta Drive',col:'255,196,80',ic:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>'};
+  if(u.includes('.pdf')) return {label:'PDF',col:'217,102,79',ic:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 15h2M8 18h4"/></svg>'};
+  return {label:'Enlace',col:'255,112,10',ic:'<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg>'};
 }
 async function newDoc(){
   if(!canEditDocs()){toast('Sin permisos de edición');return;}
@@ -3916,8 +3953,8 @@ async function renderGantt(){
           cuentas.forEach(cli=>{
             const cards=hitos.map((hk,hi)=>{
               const r=ghGet(area.id,t.label,hk.k,cli),on=r&&r.done;
-              const fill=on?`<div class="gh-ccfill" style="background:linear-gradient(135deg,rgba(${area.rgb},.18),rgba(${area.rgb},.05));"></div>`:'<div class="gh-ccfill"></div>';
-              const brd=on?`border-color:rgba(${area.rgb},.5);`:'';
+              const fill='';
+              const brd=on?`border-color:rgba(${area.rgb},.5);background:rgba(${area.rgb},.06);`:'';
               const icStyle=on?`style="background:${area.col};border-color:${area.col};"`:'';
               const stTxt=on?`<span style="color:${area.col}">Hecho</span>`:'Pendiente';
               const hb=hk.handoff==='out'?'<span class="gh-hand">handoff →</span>':(hk.handoff==='in'?'<span class="gh-hand">← handoff</span>':'');
@@ -4353,7 +4390,8 @@ function renderHome(){
   const nRU=cli.filter(c=>c.semaforo==='RU').length, nWA=cli.filter(c=>c.semaforo==='WA').length;
   const wCls=nRU>0?'red':(nWA>0?'yellow':'green');
   const ers=cli.map(c=>c.er).filter(x=>x!=null); const erC=ers.length?Math.round(ers.filter(x=>Number(x)>=Number(month.er_base)).length/ers.length*100):null;
-  const efi=(month.ratio_total_real&&month.ratio_total_obj)?Math.round(month.ratio_total_real/month.ratio_total_obj*100):null;
+  let efi=(month.ratio_total_real&&month.ratio_total_obj)?Math.round(month.ratio_total_real/month.ratio_total_obj*100):null;
+  if(efi==null && typeof tbRatio==='function'){ const pc=[tbRatio('com').p,tbRatio('dis').p].filter(x=>x!=null); if(pc.length) efi=Math.round(pc.reduce((a,b)=>a+b,0)/pc.length*100); }
   const avgs=tm.map(t=>{const v=[t.personal,t.laboral].filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}).filter(x=>x!=null);
   const clima=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length/5*100):null;
   const burn=avgs.length?Math.round(avgs.filter(x=>x<3).length/avgs.length*100):null;
@@ -4377,8 +4415,9 @@ function renderHome(){
   html+=`<div class="hm-glass hm-hero"><div class="lbl">Cartera activa</div>`+
     `<div class="big num" data-cu="${cli.length}">0</div>`+
     `<div class="foot"><span>${onb} en onboarding</span><span class="lk" onclick="goTo('resumen')">Ver KPIs →</span></div></div>`;
+  const hv=(v,suf)=> v==null ? '<span style="color:var(--ke-muted)">—</span>' : `<span class="num" data-cu="${v}" data-suf="${suf||''}">0${suf||''}</span>`;
   html+=`<div class="hm-glass hm-card"><div class="hc-l">Cumplimiento ER</div>`+
-    `<div class="hc-v num" data-cu="${erC==null?0:erC}" data-suf="%">0%</div>`+
+    `<div class="hc-v">${hv(erC,'%')}</div>`+
     bar2(erC,hx(erCls))+`<div class="hc-s">superan la base ${(month.er_base*100).toFixed(2).replace('.',',')}%</div></div>`;
   html+=`<div class="hm-glass hm-card hm-ratio"><div class="rt-top"><div class="hc-l">Semáforo comercial</div><div class="rt-rr">${cli.length} cuentas</div></div>`+
     `<div class="hc-v" style="color:${hx(wCls)};font-size:30px;margin-top:12px;">${nRU} RU · ${nWA} WA</div>`+
@@ -4390,10 +4429,10 @@ function renderHome(){
   html+='<div class="hm-r2">';
   html+=`<div class="hm-glass hm-team"><div class="tt">Salud del equipo</div>`+
     `<div class="tn">Promedio de bienestar Personal / Laboral del equipo cargado este mes.</div>`+
-    `<div class="two"><div class="tm"><div class="lbl">Clima del equipo</div><div class="v num" data-cu="${clima==null?0:clima}" data-suf="%">0%</div>${bar2(clima,hx(climaCls))}</div>`+
-    `<div class="tm"><div class="lbl">En burnout</div><div class="v num" style="color:${hx(burnCls)}" data-cu="${burn==null?0:burn}" data-suf="%">0%</div>${bar2(burn,hx(burnCls))}</div></div></div>`;
+    `<div class="two"><div class="tm"><div class="lbl">Clima del equipo</div><div class="v">${hv(clima,'%')}</div>${bar2(clima,hx(climaCls))}</div>`+
+    `<div class="tm"><div class="lbl">En burnout</div><div class="v" style="color:${burn==null?'var(--ke-muted)':hx(burnCls)}">${hv(burn,'%')}</div>${bar2(burn,hx(burnCls))}</div></div></div>`;
   html+=`<div class="hm-stack">`+
-    `<div class="hm-glass hm-card"><div class="hc-l">Eficiencia del área</div><div class="hc-v num" data-cu="${efi==null?0:efi}" data-suf="%">0%</div>`+
+    `<div class="hm-glass hm-card"><div class="hc-l">Eficiencia del área</div><div class="hc-v">${hv(efi,'%')}</div>`+
     bar2(efi,hx(efiCls))+`<div class="hc-s">${month.cuentas_real??'—'} / ${month.cuentas_obj??'—'} objetivo</div></div>`+
     `<div class="hm-glass hm-card"><div class="hc-l">Mes en curso</div><div class="hc-v" style="font-size:26px;">${esc(month.nombre||'')}</div><div class="hc-s">semana ${month.semana} · ${month.cerrado?'cerrado':'abierto'}</div></div>`+
     `</div>`;
@@ -4412,37 +4451,67 @@ function renderHome(){
   html+=hmAccesos();
   // bajas del Q
   html+='<div id="hm-bajas" style="margin-top:16px;"></div>';
-  // resumen de KPIs embebido
-  html+='<div id="hm-kpi"></div>';
+  // resumen de KPIs embebido (la sección Resumen, literal)
+  html+='<div class="hm-sec-h">Resumen del área</div><div id="hm-kpi"></div>';
   host.innerHTML=html;
   hmCountUp();
   hmBajas();
-  hmKpiResumen();
+  hmResumenFull();
   if(typeof _gcalToken!=='undefined' && _gcalToken){ hmWeekly(false); }
   else { const c=document.getElementById('hm-weekly'); if(c)c.innerHTML='<button class="btn ghost" style="padding:6px 12px;font-size:11.5px;" onclick="hmWeekly(true)">Conectar Calendar</button>'; }
 }
-function hmKpiResumen(){
-  const host=document.getElementById('hm-kpi'); if(!host)return;
-  const cli=(typeof tierSorted==='function'?tierSorted(clients||[]):(clients||[]));
-  if(!cli.length){ host.innerHTML=''; return; }
-  const sdot=s=>{const h=s==='RU'?'var(--st-bad)':(s==='WA'?'var(--st-warn)':'var(--st-ok)');return '<span class="ksdot"><i style="background:'+h+'"></i>';};
-  const base=Number(month.er_base||0);
-  let rows='';
-  cli.forEach(c=>{
-    const er=c.er==null?null:Number(c.er);
-    const erHex=er==null?'var(--ke-faint)':(er>=base?'var(--st-ok)':(er>=base*0.8?'var(--st-warn)':'var(--st-bad)'));
-    const erTint=er==null?'rgba(230,230,230,.08)':(er>=base?'rgba(91,189,134,.14)':(er>=base*0.8?'rgba(217,169,78,.14)':'rgba(217,102,79,.14)'));
-    rows+='<tr><td>'+sdot(c.semaforo)+esc(c.cuenta)+'</span></td>'+
-      '<td>'+pct(avance(c.ig_real,c.ig_obj))+'</td>'+
-      '<td>'+pct(avance(c.fb_real,c.fb_obj))+'</td>'+
-      '<td>'+pct(avance(c.st_real,c.st_obj))+'</td>'+
-      '<td>'+pct(avance(c.promo_real,c.promo_pres))+'</td>'+
-      '<td>'+pct(avance(c.seg_real,c.seg_obj))+'</td>'+
-      '<td><span class="kpill" style="background:'+erTint+';color:'+erHex+'">'+(er==null?'s/d':(er*100).toFixed(1).replace('.',',')+'%')+'</span></td></tr>';
-  });
-  host.innerHTML='<div class="hm-glass hm-kpi"><div class="kh"><div class="ktt">Resumen de KPIs · '+esc(month.nombre||'')+'</div>'+
-    '<span class="hm-chip">'+cli.length+' cuentas · <span class="lk" style="cursor:pointer;color:var(--ke-text);" onclick="goTo(\'resumen\')">ver detalle</span></span></div>'+
-    '<div class="kscroll"><table class="ktab"><thead><tr><th>Cuenta</th><th>IG</th><th>FB</th><th>Hist.</th><th>Promo</th><th>Seg.</th><th>ER</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+function hmResumenFull(){
+  const host=document.getElementById('hm-kpi'); if(!host||!month)return;
+  const avgOf=vs=>{const v=vs.filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
+  const fams=[
+    {label:'Posteos IG',vals:clients.map(c=>avance(c.ig_real,c.ig_obj))},
+    {label:'Posteos FB',vals:clients.map(c=>avance(c.fb_real,c.fb_obj))},
+    {label:'Historias IG',vals:clients.map(c=>avance(c.st_real,c.st_obj))},
+    {label:'Promoción $',vals:clients.map(c=>avance(c.promo_real,c.promo_pres))},
+    {label:'Seguidores',vals:clients.map(c=>avance(c.seg_real,c.seg_obj))},
+  ];
+  const stripK=fams.map(f=>{
+    const avg=avgOf(f.vals),cls=avClass(avg);
+    const dist=['blue','green','lgreen','yellow','red'].map(k=>{const n=f.vals.filter(v=>v!=null&&avClass(v)===k).length;return n?`<span class="dot" style="background:${AV_HEX[k]}" title="${STATUS_WORD[k]}: ${n}"></span>`.repeat(n):'';}).join('');
+    return stat(f.label,cls,STATUS_WORD[avg==null?'gray':cls],`<span class="num">${pct(avg)}</span> ${dist||''}`);
+  }).join('');
+  const ers=clients.map(c=>c.er).filter(x=>x!=null);
+  const erC=ers.length?ers.filter(x=>Number(x)>=Number(month.er_base)).length/ers.length:null;
+  const erCls=erC==null?'gray':(erC>=0.7?'green':(erC>=0.4?'yellow':'red'));
+  const nWA=clients.filter(c=>c.semaforo==='WA').length,nRU=clients.filter(c=>c.semaforo==='RU').length;
+  const wCls=nRU>0?'red':(nWA>0?'yellow':'green');
+  let efi=(month.ratio_total_real&&month.ratio_total_obj)?month.ratio_total_real/month.ratio_total_obj:null;
+  if(efi==null && typeof tbRatio==='function'){ const pc=[tbRatio('com').p,tbRatio('dis').p].filter(x=>x!=null); if(pc.length) efi=pc.reduce((a,b)=>a+b,0)/pc.length; }
+  const efiCls=efi==null?'gray':(efi>=1?'green':(efi>=0.85?'lgreen':(efi>=0.7?'yellow':'red')));
+  const onb=clients.filter(c=>c.onboarding).length;
+  const stripH=[
+    stat('Semáforo comercial',wCls,`${nRU} RU · ${nWA} WA`,`de ${clients.length} clientes activos`),
+    stat(`Cumplimiento ER · base ${(month.er_base*100).toFixed(2).replace('.',',')}%`,erCls,erC==null?'SIN DATO':(erC*100).toFixed(0)+'%',`clientes que superan la base`),
+    stat('Eficiencia del área',efiCls,efi==null?'SIN DATO':(efi*100).toFixed(1).replace('.',',')+'%',`<span class="num">${month.cuentas_real??'—'}</span> reales / <span class="num">${month.cuentas_obj??'—'}</span> objetivo`),
+    stat('Cartera',clients.length?'':'gray',`${clients.length} cuentas`,`${onb} en onboarding`),
+  ].join('');
+  let matriz='';
+  if(!clients.length){ matriz=`<tbody><tr><td><div class="empty-state"><div class="es-icon">📋</div><div class="es-title">Sin clientes cargados en ${esc(month.nombre)}</div></div></td></tr></tbody>`; }
+  else {
+    matriz=`<thead><tr><th class="acc">Cuenta</th><th>Comercial</th><th>Posteos IG</th><th>Posteos FB</th><th>Historias</th><th>Promoción</th><th>Seguidores</th><th>ER</th></tr></thead><tbody>`+
+    tierSorted(clients).map(c=>{
+      const cell=(r,o)=>{const v=avance(r,o);const k=avClass(v);const bad=(k==='red'||k==='yellow');return `<td class="${bad?'td-bad':''}"><span class="mcell ${k==='gray'?'sin':''}" title="${pct(v)}"><span class="mdot" style="background:${AV_HEX[k]}"></span>${MTX_SHORT[k]}</span></td>`;};
+      const erk=erClass(c.er); const erbad=(erk==='red'||erk==='yellow'||erk==='orange');
+      const _ex=!!c.no_amerita, _cs=areaStale(c,'com'), _ds=areaStale(c,'dis'), _st=!_ex&&(_cs||_ds), _active=staleActive();
+      const _fd=d=>d?d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'}):null;
+      const _achip=(lbl,st,lu)=>_ex?`<span class="cfa exempt">${lbl} no amerita</span>`:(!_active?`<span class="cfa">${lbl} ${lu?_fd(lu):'—'}</span>`:`<span class="cfa ${st?'stale':'ok'}">${lbl} ${st?'sin actualizar':(lu?('al día '+_fd(lu)):'al día')}</span>`);
+      return `<tr class="clickable" onclick="openFicha('${c.id}')">
+        <td class="cta-td"><span class="cuenta-cell">${tierRail(c)}<span class="mdot" style="background:${_ex?'#5a5a5a':(_st?AV_HEX.red:AV_HEX.green)}"></span><strong class="cname">${esc(c.cuenta)}</strong>${tierTag(c)}${c.onboarding?'<span class="onb">ONB</span>':''}<span class="cfresh-areas">${_achip('Com',_cs,areaLastUpdate(c,'com'))}${_achip('Dis',_ds,areaLastUpdate(c,'dis'))}</span><span class="open-hint">✎</span></span></td>
+        <td>${semChip(c.semaforo)}</td>
+        ${cell(c.ig_real,c.ig_obj)}${cell(c.fb_real,c.fb_obj)}${cell(c.st_real,c.st_obj)}${cell(c.promo_real,c.promo_pres)}${cell(c.seg_real,c.seg_obj)}
+        <td class="${erbad?'td-bad':''}"><span class="mcell ${erk==='gray'?'sin':''}"><span class="mdot" style="background:${AV_HEX[erk]}"></span>${c.er==null?'sin dato':(Number(c.er)*100).toFixed(2).replace('.',',')+'%'}</span></td>
+      </tr>`;
+    }).join('')+`</tbody>`;
+  }
+  host.innerHTML=
+    `<div class="ke-block"><div class="ke-bh"><span class="ke-bt">Cumplimiento de KPIs · promedio del área prorrateado</span></div><div class="stat-strip strip-5">${stripK}</div></div>`+
+    `<div class="ke-block"><div class="ke-bh"><span class="ke-bt">Salud del área</span></div><div class="stat-strip strip-4">${stripH}</div></div>`+
+    `<div class="ke-block"><div class="ke-bh"><span class="ke-bt">Matriz de status por cliente y KPI</span></div><div class="tbl-scroll" style="overflow-x:auto;"><table class="ke-t">${matriz}</table></div></div>`;
 }
 function hmAccesos(){
   const links=[
